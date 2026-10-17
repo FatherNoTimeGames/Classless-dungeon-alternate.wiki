@@ -12,7 +12,7 @@ Test one complete defense scenario: navigate to intercept enemies, fight through
 
 - One player, one small authored board, one defended objective, and enemy entry points. The board is one broad gridded corridor with lateral, four-directional movement; orientation and dimensions remain open in [[Battlefield & Construction]].
 - Predictable enemy advancement and one-opponent encounter combat triggered when either side attempts to enter the other's occupied tile. Adjacency alone does not trigger combat. Initiation is free of board-action/time cost; both actors retain their tiles.
-- Test one complete combat round per board turn. Engaged enemies and status effects must not receive duplicate updates across modes; see [[Combat Timing & Actions]].
+- Test one complete combat round per board turn. Higher Speed acts first, player wins ties, and Speed changes order rather than action count. Show expected order before commitment. Engaged enemies and status effects must not receive duplicate updates across modes; see [[Combat Timing & Actions]].
 - A meaningful-cost disengagement option preserving enemy health and applicable effects. Cost, exit position, and enemy response remain open.
 - Use-based skill progression reaching at least one development milestone during the scenario.
 - Systemic interactions shared across skills; at least one interaction must accept effects supplied by more than one skill.
