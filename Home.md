@@ -2,7 +2,7 @@
 
 Design reference for an independent, small-scope game exploration derived from Classless Dungeon. The aim is a focused standalone release achievable by a solo developer, rather than a reduced version of the original game.
 
-**Current direction:** Assembling combinations is the primary source of mastery, with occasional consequential interventions during play. See [[Design Principles]] for the project brief and decision status.
+**Current direction:** Assembling combinations is the primary source of mastery, with occasional consequential interventions during play. Build combinations through component selection under a small capacity limit. See [[Design Principles]] for the project brief and decision status.
 
 The copied Classless Dungeon pages are source design references, not an adopted feature list. Their confirmed rules and prototype plans describe the original design unless explicitly adopted for this project. Preserve them as reference while this project's design develops independently. Changes belong only in `FatherNoTimeGames/Classless-dungeon-alternate` and its wiki; do not synchronize them back to the original project.
 

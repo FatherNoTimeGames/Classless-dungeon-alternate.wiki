@@ -15,6 +15,7 @@
 
 - **Primary mastery:** Assembling combinations.
 - **During play:** Occasional consequential interventions.
+- **Combination structure:** Select components under a small capacity limit. Spatial placement and connection are not the initial basis for combination building; component types and the capacity model remain open.
 
 These choices establish the intended player experience, not a selected game concept. They do not yet specify automated behavior, intervention types, real-time pacing, run structure, or permanent progression.
 
