@@ -6,7 +6,7 @@ Design reference for an independent, small-scope game exploration derived from C
 
 The copied Classless Dungeon pages are source design references, not an adopted feature list. Their confirmed rules and prototype plans describe the original design unless explicitly adopted for this project. Preserve them as reference while this project's design develops independently. Changes belong only in `FatherNoTimeGames/Classless-dungeon-alternate` and its wiki; do not synchronize them back to the original project.
 
-**Concept exploration:** The Ward Engine is a leading candidate, not a selected game. The developer's strongest interest is use-based skill progression shaping classless combat; its small-scope adaptation remains open.
+**Concept exploration:** The Ward Engine is a leading candidate, not a selected game. The developer's strongest interest is a few skills improving through use together to create distinctive classless combat synergies, rather than skill-driven attribute growth. The small-scope adaptation remains open.
 
 ## Reading the Specification
 

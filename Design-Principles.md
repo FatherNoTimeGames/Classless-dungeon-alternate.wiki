@@ -15,7 +15,7 @@
 
 - **Primary mastery:** Assembling combinations.
 - **During play:** Occasional consequential interventions.
-- **Key appeal to preserve in concept exploration:** Skills improving through use and shaping classless combat, in the Skyrim/RuneScape tradition, is the developer's strongest stated interest in Classless Dungeon. The standalone adaptation, progression ownership, persistence, and exact mechanics remain open.
+- **Key appeal to preserve in concept exploration:** A few chosen skills improve through use together and combine into distinctive classless combat synergies. Skill-driven attribute growth is not the main attraction, particularly with a single character. The standalone adaptation, progression ownership, persistence, and exact interaction/unlock mechanics remain open.
 - **Combination structure:** Select components under a small capacity limit. Spatial placement and connection are not the initial basis for combination building; component types and the capacity model remain open.
 - **Threat responses:** Threats generally permit several effective responses with different strengths and costs, rather than requiring a particular counter.
 - **Interventions:** Primarily direct tools already operating in the build, such as their target, timing, or resource commitment. This is a relationship between build and control, not a commitment to any specific example mechanic.
