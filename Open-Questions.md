@@ -15,7 +15,7 @@ Only questions for the current game belong here. A proposal or question is not a
 | Field preparation | Construction inclusion, blocked paths, hazards, and displacement. | [[Battlefield & Construction]] |
 | Economy | Harvesting, time cost, currencies, supply, spending, and retention. | [[Resources]] |
 | Runs and persistence | Run structure, win/loss, skill retention/reset, and base meta-upgrades. | [[Run Structure & Progression]] |
-| Authoring workflow | Editor controls for artist-led system building; Android-tablet authoring/testing and Steam Deck build delivery. Tooling and mobile release scope need definition and validation. | [[Design Principles]], [[Prototypes]] |
+| Authoring workflow | Editor controls for artist-led system building; Android-tablet authoring/testing with a connected controller, and build delivery. Tooling and mobile release scope need definition and validation. | [[Design Principles]], [[Prototypes]] |
 | Production | Minimum complete game, theme, art requirements, engine, and milestone scope. | [[Design Principles]], [[Prototypes]] |
 
 The next proposed validation is a paper encounter, not implementation. Clock, disengagement, and cross-mode status rules should be considered together because each changes the value of the others.

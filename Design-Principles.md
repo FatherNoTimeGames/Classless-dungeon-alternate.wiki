@@ -18,11 +18,11 @@ The preliminary 3–6-month part-time target is a feasibility reference, not a s
 
 - The developer is primarily an artist who enjoys building systems and understands their logic, without coding experience. They want direct, understandable control over content and system configuration rather than depending on AI for every change.
 - Editor authoring is a production requirement to design around. The specific fields, tools, supported behaviors, and custom-editor scope remain open; this does not approve a general-purpose game editor.
-- **Primary play target:** Steam Deck / controller. Platform priority follows the developer's actual play habits.
-- **Secondary play target:** Mobile. Its release milestone and parity requirements remain open.
+- **Input priority:** Controller-first gameplay and UI. Steam Deck-first expresses this input preference; it is not a separate handheld-specific production program.
+- **Primary play device:** Steam Deck. Mobile is secondary, and the developer has a controller that connects to their Android tablet. Mobile release timing and touch-specific support remain open.
 - **Expected primary development device:** An Android tablet. Authoring, testing, input, and build delivery need a usable workflow on that device; this has not yet been validated.
 
-Engine selection and the implementation of editor tools remain unresolved. Earlier proposals to drop artist-oriented tools or replace Steam Deck-first priorities were recommendations, not adopted decisions.
+Engine selection and the implementation of editor tools remain unresolved. Earlier proposals to drop artist-oriented tools or replace the controller-first priority were recommendations, not adopted decisions.
 
 ## Design Priorities
 

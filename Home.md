@@ -10,7 +10,7 @@ Skills improve through use. The central appeal is developing a few skills togeth
 
 Replayability is a priority. A roguelite structure is under consideration; run structure and persistence are unresolved. There are no player-placed attacking towers.
 
-Steam Deck/controller is the primary play target, with mobile secondary. Development is expected mainly on an Android tablet. Editor-based authoring should give the developer direct control over content and supported system behavior; the specific tooling remains open.
+Gameplay and UI are controller-first, with Steam Deck as the primary play device and mobile secondary. The developer also has a controller for their Android tablet. Development is expected mainly on an Android tablet. Editor-based authoring should give the developer direct control over content and supported system behavior; the specific tooling remains open.
 
 ## Read the Design
 
