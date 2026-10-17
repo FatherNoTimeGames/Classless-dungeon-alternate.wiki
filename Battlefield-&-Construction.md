@@ -29,7 +29,13 @@ These describe board traversal, not the combat Speed value used for action order
 
 A faster enemy may hop over a slower enemy in front of it only when all other movement directions are blocked. An available ordinary alternative prevents this hop; it is not normal passing or a general permission to leap units. Units still cannot share a landing tile.
 
-Define the hop's exact destination, movement-budget cost, handling of unavailable landing space, and whether every unequal-rate pairing qualifies. Keep this ordinary-board-movement exception distinct from the already agreed emergency player-hop during disengagement. The latter is not removed by this decision.
+For the specified fast enemy, the hop lands exactly one tile beyond the slower enemy and consumes its full two-tile movement allowance. The landing must be empty, traversable, and within the board; an invalid landing makes the hop unavailable. Handling of blocked movement and whether every unequal-rate pairing qualifies remain open. Keep this ordinary-board-movement exception distinct from the already agreed emergency player-hop during disengagement. The latter is not removed by this decision.
+
+### Multi-Tile Movement and Diagonal Detours
+
+Ordinary two-tile movement resolves as two consecutive orthogonal one-tile steps, checking occupancy at each step. Attempted entry into the player's tile initiates combat rather than silently skipping over the player. The separate disengagement player-hop is unchanged.
+
+Fast enemies should prefer a diagonal destination around a slower blocker before considering a hop. The exact diagonal traversal/cost rule is still in discussion. The current recommendation is to reach it through two legal orthogonal steps, costing two movement tiles and requiring a clear intermediate tile; this recommendation is not yet adopted.
 
 ## Terrain Obstructions — Provisional Default
 
