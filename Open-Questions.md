@@ -2,6 +2,8 @@
 
 # Open Questions
 
+**Independent-project status:** The findings below concern the copied Classless Dungeon design. They remain reference material rather than a required work queue for the standalone game. Current confirmed direction and unresolved concept work are recorded in [[Design Principles]].
+
 ## Editorial Findings Requiring Review
 
 This page consolidates existing open work and editorial findings. A finding identifies a conflict or missing specification; it does not approve a mechanical change. Unresolved disputed values remain in their source-derived sections and the preserved baseline. Accepted resolutions are recorded separately below.

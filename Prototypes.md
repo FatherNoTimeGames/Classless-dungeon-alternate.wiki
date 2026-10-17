@@ -2,6 +2,8 @@
 
 # Prototypes
 
+**Independent-project status:** This page preserves the original Classless Dungeon prototype sequence as reference. It is not this project's production plan or feature commitment. The standalone concept and milestones remain open; see [[Design Principles]].
+
 This page tracks the scope, goals, and feature sets for each major prototype build of **Classless Dungeon**. Prototypes are designed to validate specific pillars of the game before moving on to content expansion.
 
 Features listed under "Benched" are excluded from that build's Godot scope. Some have only a documented direction; their implementation details remain open.

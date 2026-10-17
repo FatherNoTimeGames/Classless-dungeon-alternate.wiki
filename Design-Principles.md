@@ -2,7 +2,39 @@
 
 # Design Principles
 
-These principles govern design and content decisions. Departures require explicit justification and team agreement.
+## Independent Project Brief — Confirmed
+
+- Explore a small standalone game using the strongest Classless Dungeon concepts; do not assume a genre or reproduce the original feature list.
+- Target approximately 3–6 months of part-time solo development as a preliminary feasibility constraint, subject to reassessment once a concept is defined. Time, budget, and AI usage are limited resources.
+- Prioritize a finishable scope, a strong repeatable loop, combinations and systemic depth, efficient production, and a plausible commercial release. A first release must be complete without future expansions.
+- Use procedural systems only where their variety justifies authoring, engineering, balancing, and testing costs. Do not assume procedural content is cheaper.
+- Do not depend on additional paid APIs, services, contractors, or expensive assets.
+- Vampire Survivors' early versions, Ball x Pit, and Loop Hero are references for design strengths, not templates or genre commitments.
+
+## Core Experience — Confirmed
+
+- **Primary mastery:** Assembling combinations.
+- **During play:** Occasional consequential interventions.
+
+These choices establish the intended player experience, not a selected game concept. They do not yet specify automated behavior, intervention types, real-time pacing, run structure, or permanent progression.
+
+## Open Design Work
+
+Compare genuinely different formats before choosing a concept. Evaluate the core decisions, reusable mechanics, implementation and art workload, procedural opportunities, balance/testing costs, replayability, audience, and major risks. The developer makes the final selection.
+
+Once selected, define the minimum complete game and classify features as Essential, Optional, Deferred, or Excluded. Establish milestone-based production steps and explicit scope/AI-usage review points. The first playable milestone must test the core loop before substantial content or presentation work.
+
+## Design Workflow — Confirmed
+
+- Remain in design/documentation mode until implementation is explicitly requested. Do not code, scaffold, generate assets, or build prototypes yet.
+- Reread relevant wiki pages before recommending changes. Ask exactly two related design questions per round, each with a recommendation, reasoning, costs, tradeoffs, and scope implications. Recommendations remain unconfirmed until agreed.
+- Document complete agreed entries automatically, update their direct dependencies, review the actual diff for preservation and consistency, then commit and push to this alternate wiki. Keep incomplete entries in discussion.
+- Distinguish Confirmed Rules, Testing Baselines, Open Questions, and Deferred Features. Preserve relevant prior decisions and rationale; use concise documentation and prefer existing pages.
+- Verify the destination remote before the first push. Never modify or push to the original project's repository/wiki. Audit consistency and preservation across the whole wiki after every ten wiki commits.
+
+## Inherited Classless Dungeon Principles — Reference
+
+The following source principles are preserved for evaluation. They are not automatically mandatory mechanics, presentation requirements, or scope commitments for the standalone game.
 
 - **Systems Mastery Over Narrative:** Prioritize understanding, optimizing, and executing interacting systems. Lore provides context rather than the main motivation.
 - **Transparency Over Mystery:** Make mechanics, probabilities, Tactical Directives, and enemy patterns inspectable and predictable. Avoid hidden RNG and opaque formulas.
