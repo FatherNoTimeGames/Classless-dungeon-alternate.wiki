@@ -24,4 +24,3 @@ This describes the candidate experience, not a finalized sequence of stages or r
 - What does a minimum complete release contain, and what remains outside it?
 
 Prefer understandable combinations from a bounded authored pool where appropriate. Procedural geography, random stat rolls, permanent skill retention, and permanent skill resets are not assumed.
-
