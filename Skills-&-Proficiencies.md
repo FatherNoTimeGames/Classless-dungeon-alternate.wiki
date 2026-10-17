@@ -2,65 +2,34 @@
 
 # Skills & Proficiencies
 
-This page defines character proficiencies and distinguishes them from player-owned skills. A character skill represents foundational training in a weapon type, support stance, armor type, magic school, or utility discipline (full catalog: [[Skill List]]). Character skills level through use, grant combat benefits, and feed permanent stat growth via `accumulated_skill_bonus` (see [[Core Stats & Progression]]).
+## Current Direction
 
-**Terminology:** Proficiency means mastery through skill level, not another progression resource or a requirement to equip acquired gear. Automatic armor mastery benefits use the same equipped-coverage weights as armor XP; numerical strength and partial-suit handling remain open in [[Armor Data Model]]. This is separate from permanent stat growth already earned through skills. Armor XP uses the role-neutral, weighted per-action rule in [[Skill XP]].
+Skills develop through use. Several chosen skills should improve together and create distinctive classless play. Growing an attribute array is not the main appeal.
 
-## Skill Ownership
+Directly selected abilities express the skills in encounter combat. Skill roster, levels, unlock cadence, ability acquisition, and progression across runs remain open. No numeric progression formula or skill cap is selected.
 
-- **Character skills:** Progression belongs to an individual recruit. The proficiency, cap, growth-split, and catch-up rules below apply to these skills.
-- **Player-owned skills:** Progression belongs to the player independently of the party roster. Their abilities are meta progression passives, and they do not interact with character training, including Training Grounds, idle training, or paid catch-up. [[Salvaging]] is the first example: it is available in the Hub and between fights, has no direct battle use or consequence, and grants no character stat-growth bonus. XP, caps, and unlock rules are defined separately.
+## Systemic Synergy Proposal
 
-Player-owned skills support shared player-facing systems, such as the inventory, with operations useful during dungeon expeditions and outputs that feed other systems. They do not represent the player personally performing character actions such as applying bandages. Salvaging's inventory-cleanup purpose is the reason for its ownership.
+Build interactions around shared effects, conditions, and resources. One skill supplies something another can use; that second skill can also work with a different supplier. Do not require a separately authored hybrid ability for every pair of skill levels.
 
-First Aid remains character-owned. Its detailed mechanics are not yet designed; it is not inherently restricted to out-of-combat use and should be meaningfully distinct from other healing. Crafting remains Hub NPC progression. [[Hub Intel]] remains a Hub-side system, now linked to player-owned [[Cartography]] through upgrade prerequisites and the shared [[Encyclopedia]]. Additional player skills should have a distinct functional purpose; expanding the category alone is not a reason to move existing skills.
+Illustrative relationships, not an ability roster:
 
-## Skill Caps and Thresholds
+| Effect | Possible connection |
+| --- | --- |
+| An attack applies ongoing damage. | Another effect benefits when ongoing damage occurs, regardless of its originating skill. |
+| An ability supplies protection. | Another can preserve that protection for safety or consume it for offense. |
+| A technique displaces an enemy. | A field hazard can affect enemies entering its location, regardless of what moved them. |
 
-Skills have a maximum level cap of at least **20**. The gap between skill level thresholds required to unlock new abilities widens as the skill increases, ensuring that mastering a skill tree is a long-term campaign investment.
+The named Sword, Fire, Warding, and Force examples from discussion are not selected skills or complete ability definitions. Specific effects, eligibility, costs, and trigger limits need agreement.
 
-Use the shared starting-function, paired-choice, and per-owner Skill Point model in [[Abilities & Spells]] wherever practical, including player skills and Hub crafting skills. Starting abilities enable use and XP gain; later thresholds reveal pairs for purchase. Choosing one ability does not permanently exclude the other. Skill Point earning rates relative to ability availability remain open.
+## Progression Questions
 
-## Leveling Through Use & Hub Catch-Up
+- Which actions qualify as useful practice, and how is XP allocated?
+- When do improvements occur: during combat, after encounters, or between stages?
+- How do skills reveal meaningful new interactions without requiring excessive content?
+- How can a new skill join an established combination without a long ineffective training period?
+- Which effects require an active loadout choice, and which remain available once learned?
 
-Skills level up through active use in combat, governed by [[Skill XP]]. To prevent players from feeling "locked in" to a single weapon type when facing specific enemy resistances, the game provides **Hub Catch-Up Mechanics**.
-- **Idle Training:** Recruits left behind in the Hub can be assigned to the Training Grounds to passively gain Skill XP in a chosen weapon/armor while the active party is in the dungeon.
-- **Resource Buy-In:** Players can spend a significant amount of gold/resources to instantly train a secondary skill. To preserve the value of active gameplay, this instant training is **capped at 50% of the character's highest skill level**. The final tiers of mastery must still be earned in the dungeon. Bought skill levels grant proficiency benefits and reveal threshold abilities; learning those abilities still requires Skill Points unless explicitly granted. Bought levels do **not** grant the permanent `accumulated_skill_bonus` described in [[Core Stats & Progression]]. The veteran growth advantage is earned through combat only.
+Avoid incentives to repeat ineffective actions or prolong safe encounters solely for training. These are design risks to solve, not finalized XP rules.
 
-## Skill-Driven Stat Growth
-
-Stat growth is directly influenced by a character's active skill investments. Equipping and using specific skills feeds the `accumulated_skill_bonus`, which grants permanent, targeted stat growth bonuses per level (see [[Core Stats & Progression]] for the formulas).
-- *Example:* Using the *Sword* skill (which scales 70 STR / 30 DEX) permanently increases the character's inherent STR and DEX growth every time they level up, even if they later swap to a different weapon.
-
-## Weapon Types vs. Use Case
-
-Weapon proficiencies are split by **Weapon Type** (e.g., Sword, Axe, Club, Staff) and **Support Skill** (e.g., 1-Handed, 2-Handed, Dual Wield, Shield, Fencer).
-- A Greatsword trains both *Sword* and *2-Handed*. These are proficiency tracks, not minimum skill requirements to equip it; see [[Equipment & Build Synergy]].
-- This allows a character who has mastered the *2-Handed* use case via Axes to easily swing a 2H Sword later, as they already possess the grip and stance training.
-- **Caster Weapons & Auto-Attack Delivery:** A weapon's type determines its auto-attack delivery and typical stat profile:
-  - *Wand:* 1-Handed, ranged auto-attack, INT-scaling profile. The pure-caster sidearm.
-  - *Staff:* 2-Handed, melee auto-attack, hybrid profiles authored per item/subtype (e.g., 70 WIS / 30 INT for battlemage damage; 70 WIS / 30 VIT for monk-style durability). Gives hybrid archetypes a melee weapon that still feeds magical kits.
-  - All other types follow their physical form (bows/crossbows ranged; swords/axes/hammers/clubs melee).
-
-## Cross-Category Synergies
-
-Abilities that perform general functions are designed to be as universally applicable as logically possible.
-- The **Unlock Path** determines ability discovery.
-- The **Ability Logic** determines *where* it can be used.
-- *Example:* If a character unlocks *Parry Mastery* via the *Sword* skill, its counter-attack benefit still applies when parrying with a Club. The ability's logic applies universally, regardless of the skill tree that unlocked it.
-
-## Information Gathering: Cartography, Hub Intel, and Perception
-
-The [[Encyclopedia]] is always accessible, with entries unlocked through encounters. [[Cartography]] directly unlocks recording, retains encounter history for eligible retroactive population, and develops map knowledge. Its levels qualify [[Hub Intel]] upgrades, which control pre-mission forecasts rather than recording permission. Intel's first enemy-focused purchased pair offers Attack Types versus combined Weaknesses/Resistances. Later information includes mission rosters, abilities/boss information, and boss mechanics. Exact Intel ownership, leveling, thresholds, and the relationship between Skill Points and existing Gold upgrades remain open in [[Hub Intel]].
-
-- **Perception (character-owned):** Detects traps, false walls, and similar environmental features. Instant enemy-stat inspection is removed. Detailed detection abilities, XP, and how discoveries enter the shared map remain open. Earlier Mark Target/Weak Point Analysis entries require review against this detection direction; they are not silently removed.
-- **Hub Intel (Hub-owned):** Provides progression-gated information before departure; it is no longer permanently restricted to general information.
-- **Cartography (player-owned):** Clears fog, records unlocked knowledge, develops map markers, and unlocks alternative entrance selection at higher levels. It grants information capabilities rather than character stat-growth bonuses.
-
-## Unarmed / Fists
-
-Every character inherently possesses the **Unarmed / Fists** skill. This ensures that even if a character is disarmed or chooses not to equip a weapon, they always have an active skill to train, guaranteeing continuous `accumulated_skill_bonus` growth for their physical stats.
-
-## Related Pages
-
-[[Skill XP]], [[Skill List]], [[Core Stats & Progression]]
+See [[Status Stacking & Control]] and [[Run Structure & Progression]].

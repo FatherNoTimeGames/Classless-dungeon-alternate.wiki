@@ -2,8 +2,25 @@
 
 # Combat Overview
 
-Combat uses real time with pause. All units and environmental effects follow the same simulation rules. Stabilize this layer before building dependent character, equipment, Directive, and enemy systems.
+## Confirmed Direction
 
-## Related Pages
+There are two modes:
 
-[[Combat Timing & Actions]], [[Combat Resolution]], [[Threat & Targeting]], [[Stealth]], [[Resources]], [[Status Effects Schema]], [[Status Stacking & Control]], [[Status Catalog]], [[Combat Feedback]]
+- **Board movement:** The player travels around the board to choose and reach approaching threats. Enemies are trying to reach and attack the protected place.
+- **Encounter combat:** Contact with an enemy begins Final Fantasy-like turn-based combat. The player selects abilities directly; combat is not a sequence of attacks selected on the movement grid.
+
+The defense premise is protecting one place, not building attacking towers. The objective's identity, durability, damage rules, and loss condition remain open.
+
+## Proposed Decision Loop
+
+Read approaching threats, choose an interception, use a developing skill combination, then decide whether to finish the enemy or disengage to address another threat. Between engagements, movement and possible field preparation compete for time.
+
+The shared clock and disengagement model are proposals owned by [[Combat Timing & Actions]]. Do not assume combat freezes the board or advances it until that model is agreed.
+
+## Unresolved Encounter Rules
+
+Define encounter size, turn order, targeting, ability costs, enemy responses, victory rewards, player defeat, and reinforcements. Choose how board positions and adjacent enemies relate to the battle presentation.
+
+The defended objective should create understandable priorities. Exact spawn information, enemy intention previews, and other UI remain design work.
+
+See [[Skills & Proficiencies]], [[Status Stacking & Control]], and [[Battlefield & Construction]].

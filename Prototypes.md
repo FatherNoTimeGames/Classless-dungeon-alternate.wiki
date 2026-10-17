@@ -1,108 +1,30 @@
 [[Home]] > [[Prototypes]]
 
-# Prototypes
+# Prototypes and Validation
 
-**Independent-project status:** This page preserves the original Classless Dungeon prototype sequence as reference. It is not this project's production plan or feature commitment. The standalone concept and milestones remain open; see [[Design Principles]].
+**Status: Proposed design-validation sequence. No playable prototype or implementation has been authorized.**
 
-This page tracks the scope, goals, and feature sets for each major prototype build of **Classless Dungeon**. Prototypes are designed to validate specific pillars of the game before moving on to content expansion.
+## First: Paper Encounter
 
-Features listed under "Benched" are excluded from that build's Godot scope. Some have only a documented direction; their implementation details remain open.
+Use one board, one defended objective, and a small set of approaching enemies. Walk through movement, engagement, combat rounds, statuses, and a possible disengagement.
 
-Smart drop weighting is removed from all prototype scopes. Drop selection does not adapt to the party's current builds. See [[Loot Generation]].
+Evaluate:
 
-**Provisional T0 availability:** T0 equipment comes from crafting and vendors, with higher-level [[Salvaging]] intended to recover shells from composed gear. Ordinary enemy and chest equipment drops begin at T1. This remains open to tuning. V1 can supply T0 through its authored vendor stock; crafting starts in V2.
+- Does choosing which enemy to intercept matter?
+- Can delaying or leaving an enemy be a useful alternative to killing it immediately?
+- Is the proposed shared clock predictable across both modes?
+- Can a small combination of skills change those decisions?
 
-**Agreed salvage/crafting split:** V1 tests item destruction and scrap output through a debug operation. V2 introduces player-facing [[Salvaging]], basic recipe discovery, crafting, and crafter progression. V3 adds advanced reforge/composition features. Crafter NPC implementation is not required in V1. Advanced Salvaging recovery milestones remain unassigned.
+Record assumptions as testing baselines. Do not treat an illustrative map, enemy, ability, or number as approved content.
 
-**Cross-system design:** Salvaging includes item analysis as the primary recipe-discovery route and uses provisional per-source-item XP with equal individual/batch totals. Basic discovery belongs to V2; advanced recovery and full recipe coverage remain to be scoped. [[Cartography]], [[Encyclopedia]], [[Hub Intel]], and [[Dungeon & Mission Design]] define exploration/knowledge progression and multiple routes/entrances. Their complete implementation milestones remain open; documenting these systems does not automatically add them to an existing prototype.
+## If Implementation Is Requested
 
-### Injury Test Dependency
+Proposed order:
 
-Implement and verify party mechanics and the downed state before introducing the initial minor-injury test pool. Schedule that pool at the end of the version containing those mechanics, or in a subsequent version. The party/downed milestone's exact version number is not yet assigned; this dependency does not add injuries or downing to V1 automatically.
+1. Build the smallest board/encounter loop and test its pacing.
+2. Add a small set of use-based skills and shared interactions; compare distinct builds against the same threats.
+3. Test field construction and harvesting separately before committing them to the minimum game.
+4. Define run rewards and persistence, then assess replayability and content needs.
+5. Set production milestones, release scope, presentation requirements, and a realistic schedule from the validated concept.
 
-The agreed initial entries are **Bruised Ribs** (maximum Health −10%, maximum Mana −10%) and **Concussion** (damage dealt −10%, healing done −10%), with equal selection weight (50% each). Separate injury instances add their penalties, with combined injury reductions capped at 50% per affected combat value as an initial safeguard. Equal weights and comparable practical severity remain the goal for the expanded pool. [[Recovery & Injuries]] owns the definitions, treatment, and remaining decisions. These are test baselines, not a completed final injury catalog. Major injuries remain outside this test commitment.
-
-## V1 Prototype: The Math & Mechanics Sandbox
-
-**Before Godot implementation:** Review the V1 abilities directly with the user and settle the test roster, each ability's purpose and essential behavior/values, and any deliberate prototype simplifications. Use [[Ability List]] and the review queue in [[Ability Tag Assignments]] to resolve missing data, tags, timing, XP boundaries, and provisional skill placements. Record prototype choices separately from final-game progression.
-
-**Goal:** Prove the core combat math, RTwP feel, resource flow, and basic loot loop.
-**Party Control:** Manual only. The player controls all party members directly via the hotbar and pause menu. No Tactical Directives.
-
-### In Scope (Must Build)
-*   **RTwP Combat Core:** Global Cooldown (1.2s), independent Auto-Attack toggle (hotbar bindable), Hit Resolution (Accuracy/Dodge/Parry/Block/Armor/MR), Threat generation, and Pause Commands.
-*   **Stealth & Movement:** Auto-attack suppression, stealth-breaking rules (breaks on damage dealt/taken), and movement continuity.
-*   **Skills & Abilities:** 9 scoped Character Skills (Sword, Bow, 1-Handed, Shield, Heavy Armor, Light Armor, Fire Magic, Light Magic, Perception). The catalog now has 26 previously specified entries and a Perception Level 1 detection slot pending design. Perception's detection direction and V1 test requirements need review; three slots per skill is a planning structure, not a claim that every ability is authored.
-*   **Resources:** Stamina and Mana pools, regeneration, and cantrip/heavy-hitter cost balancing. (Dodge/Parry/Block cost 0 Stamina).
-*   **Status Effects:** Periodic effects (Burn, Bleed), mitigation modifiers (Fortify, Aura of Warding), and control states (Stun, Slow, Stealthed, Marked). Burn/Bleed use source-owned stacks with duration refresh and independent tick timing; Stun uses longer-remaining-duration replacement. The earlier refresh-only DoT simplification is superseded. Stack caps and damage-per-stack behavior still need authoring in [[Status Stacking & Control]]; its future consumer, Fear, and Charm directions do not add those abilities to V1 scope.
-    *   **Mark Target test placement:** Retain early personal Mark access for status testing. Final-game placement is personal mid progression and party-wide upgrade late progression in its eventual owning skill. The party upgrade's prototype milestone is still unassigned; [[Status Stacking & Control]] owns overlap and version rules.
-*   **V1 Enemy Dummies:** Four hand-authored test enemies (Ironclad Brute, Ember Caster, Skittering Swarm, Pack Alpha) with fixed flat stats for deterministic math validation. The progression-based generator is not used in V1; these fixed derived-value fixtures are a testing exception to the shared-stat enemy framework.
-*   **Loot Drop Engine:** Bounded procedural generation. Enemies drop 1–2 T1/T2 items assembled from the 3 V1 seed blocks (Keen Edge, Emberbrand, Warden's Focus) and a small pool of basic base shells. Pure random rolls from the curated pool.
-*   **Basic Hub Economy:**
-    *   **Hub Vendor:** Static list of 5 fully authored items purchasable with Gold. No restock schedule, paid refresh, or recipes. T0 shells may appear in authored stock; they are not craftable in V1.
-    *   **Gold:** Earned by selling items at flat tier-based prices; spent at the vendor. No other Gold sinks in V1.
-    *   **Salvage (Backend Hook Only):** A debug operation destroys an item and increments a global "Scraps" integer to test the data hook for V2. No player-facing salvage interface or per-item breakdown. The test output amount does not establish the final tier-based yields.
-
-### Benched (Wait for V2/V3)
-*   Tactical Directives (V1 is strictly manual control).
-*   Hub Crafting Bench & Salvage UI.
-*   Factions, Contracts, and Reputation.
-*   Tiered Pity Timers (V1 uses basic drop rates).
-*   Recipe discovery/purchasing, Crafter NPC implementation, and crafter leveling.
-*   Signature blocks and Signature sets.
-*   Base Shell Variants (V1 uses a single level bracket of base shells).
-
----
-
-## V2 Prototype: The AI & Hub Loop
-
-**Goal:** Prove autonomous party behavior, the deterministic crafting loop, and long-term Hub progression.
-**Party Control:** Autonomous. The player programs party behavior via Tactical Directives and issues tactical overrides via Pause Commands.
-
-### In Scope (Must Build)
-*   **Tactical Directives:** Condition/Action logic slots, threat evaluation, and autonomous ability usage.
-*   **Progression-Based Enemy Generator:** Shared actor attributes and combat formulas with authored enemy presets. Average active-party character level at mission launch supplies the initial progression reference; Easy/Normal/Hard adjust challenge and rewards around Normal. Freeze the selected baseline for the whole mission, including later spawns. Historical snapshots, roster resets, and gear/passive damping are retired. Curves, traits, difficulty values, and rewards remain tuning work in [[Enemy Generation]].
-*   **Hub Crafting Bench:**
-    *   Forge T0 Base Shells using Scraps + basic Materials.
-    *   Forge Affix Blocks using Scraps + specific Expedition Materials.
-    *   Deterministic composition (snapping blocks to shells).
-*   **Crafter NPCs:** Static Blacksmith, Tailor, and Woodworker NPCs with Crafting XP and progression-gated production capabilities. [[Hub Economy & Crafting]] retains the prior level/quality examples and the open mapping to component variants, composed-item quality, and paired Skill Point purchases.
-*   **Factions & Contracts:** Factions A, B, and C. Expedition contracts that reward specific Expedition Materials and Reputation.
-*   **Recipe System:** Basic recipe discovery through Salvaging analysis supplies knowledge for NPC crafting. Gold purchases are a secondary source. Exact V2 recipe coverage and analysis rules remain to be authored.
-*   **Pity Timers:** Bad luck protection on the general expedition loot table. Count individual eligible equipment drops; a tier-or-higher result resets that tier's counter. Provisional T2/T3 streak thresholds are 5/10 below-tier drops, forcing the next eligible equipment item once reached. Respect tier-availability gates; full semantics and open persistence/eligibility work live in [[Loot Generation]].
-*   **Vendor Refresh:** [[Calendar]]-based natural restocks (initially every three days) and Gold-paid "Scout Fee" forced refreshes. Paid fees escalate until the natural restock resets them; exact costs remain for testing. Full calendar/recovery implementation milestones still require scoping; the agreed [[Recovery & Injuries]] framework does not expand V1 automatically.
-*   **Base Shell Variants:** Introduction of higher-tier base shells (e.g., Cold-Iron, Shadowweave) for higher-level zones.
-*   **Player-Facing Salvaging:** Inventory interface for breaking down loot into Crafting Scraps, player-owned skill progression, and basic recipe discovery through analysis. Follow the confirmed Hub/between-fights access rule and per-source-item XP baseline. Advanced shell/block recovery milestones remain unassigned.
-
-### Benched (Wait for V3)
-*   Signature blocks and Signature sets.
-*   Full skill/ability expansion (V2 still relies heavily on the V1 skill matrix, plus a few new additions to test AI).
-*   Advanced crafting/reforge mechanics.
-
-### Idle Functionality Review Checkpoint
-
-Continue the main prototype sequence. Reconsider optional idle functionality during V2 once Tactical Directive-controlled combat, progression-based enemy generation, and the basic loot/equipment loop work together. This is a decision checkpoint, not a commitment to implement idle gameplay or build a separate game.
-
-Before that decision, use the ordinary prototypes and controlled tests to evaluate whether average party level predicts difficulty reliably across different skill histories, permanent growth, and equipment strengths. Answering that question does not depend on idle gameplay.
-
-At the checkpoint, assess whether idle functionality would provide enough testing, learning, and play value to justify its development cost, using the main game's existing modules and content data. Its scope and timing remain undecided until that review.
-
----
-
-## V3 Prototype: Content, Polish & Endgame
-
-**Goal:** Full game loop, advanced mechanics, endgame build diversity, and art/audio integration.
-
-### In Scope (Must Build)
-*   **Signature Layer:** Introduction of manually authored Signature blocks, Signature sets, and Bespoke items.
-*   **Full Skill & Ability Expansion:** Rolling out the remaining weapon types (Axe, Dagger, Whip, etc.), magic schools (Frost, Lightning, Shadow, Blood, Dark, Nature), and utility skills.
-*   **Advanced Crafting:** Reforge mechanics, hub-side composition tweaking.
-*   **Full Enemy Roster:** Boss mechanics, CC thresholds, enemy Tactical Directives, and vulnerability/resistance matrices.
-*   **Art & Audio Pass:** PS1-style aesthetic implementation, telegraph readability, combat log audio cues, and atmospheric sound design.
-*   **Item Levels & Scaling:** Finalizing the mathematical curves that tie base shell stats to the enemy threat curve.
-
-## Prototype Scope Notes
-
-The V1 loot/economy scope is the minimum needed to validate drops, equipment, and combat math. V2's Hub loop adds the crafting UI, recipe system, material inventory, and crafter implementation together. Factions/contracts require their own interfaces, reputation tracking, and reward tables. Pity and rotating vendor stock should be tuned using playtest data from the basic drop loop.
-
-The former appended loot scope is consolidated into the version lists above. Its V1 inventory salvage button, fixed +10-scrap example, and V1 crafter-presence statements are superseded; the retired proposals are recorded in [[Open Questions]]. The advanced crafting/reforge scope in V3 does not defer V2's basic crafting loop.
+At each gate, review enjoyment, clarity, development effort, and AI usage. Revise or stop a weak direction before expanding content. No art production, procedural generator, content count, or engine choice is committed by this sequence.

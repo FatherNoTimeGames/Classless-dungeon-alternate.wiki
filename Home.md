@@ -1,90 +1,27 @@
-# Home
+# Game Design Wiki
 
-Design reference for an independent, small-scope game exploration derived from Classless Dungeon. The aim is a focused standalone release achievable by a solo developer, rather than a reduced version of the original game.
+Design reference for an untitled, small-scope standalone game. The project is in design and documentation; implementation has not been authorized.
 
-**Current direction:** A replayability-focused game exploring board movement into Final Fantasy-like encounter combat with direct ability selection, while protecting one place without player-placed attacking towers. Use-based skill development and classless combinations are key interests. A roguelite structure is under consideration; exact mechanics and persistence remain open. See [[Design Principles]].
+## Current Direction
 
-The copied Classless Dungeon pages are source design references, not an adopted feature list. Their confirmed rules and prototype plans describe the original design unless explicitly adopted for this project. Preserve them as reference while this project's design develops independently. Changes belong only in `FatherNoTimeGames/Classless-dungeon-alternate` and its wiki; do not synchronize them back to the original project.
+Move around a board to intercept approaching enemies before they reach a place you must protect. Contact with an enemy begins Final Fantasy-like, menu-based turn-based combat with directly selected abilities.
 
-**Concept exploration:** Earlier concepts, including The Ward Engine and a pilot/mech adaptation, were set aside when the developer reset exploration. They remain historical references, not selected concepts or active requirements.
+Skills improve through use. The central appeal is developing a few skills together into distinctive classless combinations. Explore synergy through shared effects and resources, rather than requiring a bespoke unlock for each skill pairing.
 
-## Reading the Specification
+Replayability is a priority. A roguelite structure is under consideration; run structure and persistence are unresolved. There are no player-placed attacking towers.
 
-- **Rule / confirmed behavior:** An agreed system relationship.
-- **Provisional tuning baseline:** Current values or models remain open to discussion and playtesting.
-- **Proposal / open question:** Not yet adopted.
-- **Deferred:** Documented for a later build.
-- **Draft outline / not authored:** A known documentation gap, not a completed design.
+## Read the Design
 
-Start with [[Design Principles]] and [[Prototypes]]. Use [[Open Questions]] for conflicts; an editorial rewrite does not settle them.
+- [[Design Principles]] — project goals, boundaries, and scope.
+- [[Combat Overview]] — board movement, interception, and encounter combat.
+- [[Combat Timing & Actions]] — proposed shared clock and disengagement questions.
+- [[Skills & Proficiencies]] — use-based development and systemic synergy.
+- [[Status Stacking & Control]] — effects that must work across both modes.
+- [[Battlefield & Construction]] — proposed field preparation, hazards, and displacement.
+- [[Resources]] — proposed harvesting and resource spending.
+- [[Run Structure & Progression]] — replayability, persistence, and base development.
+- [[Prototypes]] — proposed validation sequence; no implementation commitment.
+- [[Open Questions]] — decisions needed before rules are complete.
+- [[Documentation Workflow]] — status labels, preservation, commits, and audits.
 
-Superseded specifications are explicitly marked as historical, including [[Retired Party Snapshot Scaling]]. They preserve design history without adding rules to the current specification.
-
-## Project
-
-- [[Design Principles]]
-- [[Coding Principles]]
-- [[Prototypes]]
-- [[Tuning & Validation]]
-- [[Open Questions]]
-
-## Characters and Progression
-
-- [[Classless Characters]]
-- [[Core Stats & Progression]]
-- [[Derived Stats]]
-- [[Resources]]
-- [[Skills & Proficiencies]]
-- [[Skill XP]]
-- [[Skill List]]
-- [[Salvaging]]
-- [[Cartography]]
-- [[Abilities & Spells]]
-- [[Ability List]]
-- [[Ability Tag Assignments]]
-
-## Combat
-
-- [[Combat Overview]]
-- [[Combat Timing & Actions]]
-- [[Combat Resolution]]
-- [[Threat & Targeting]]
-- [[Stealth]]
-- [[Status Effects Schema]]
-- [[Status Stacking & Control]]
-- [[Healing & Undead]]
-- [[Status Catalog]]
-- [[Combat Feedback]]
-- [[Tactical Directives]]
-
-## Equipment and Rewards
-
-- [[Equipment & Build Synergy]]
-- [[Gear Slots & Silhouette]]
-- [[Weapon Data Model]]
-- [[Armor Data Model]]
-- [[Affixes & Modularity]]
-- [[Ability Tags & Authoring]]
-- [[Loot Overview]]
-- [[Loot Generation]]
-- [[Hub Economy & Crafting]]
-- [[Item Levels & Scaling]]
-
-## Dungeons, Enemies and Hub
-
-- [[Enemy Overview]]
-- [[Enemy Generation]]
-- [[Enemy Behavior]]
-- [[Enemy Catalog]]
-- [[Dungeon & Mission Design]]
-- [[Hub & Persistence]]
-- [[Calendar]]
-- [[Recovery & Injuries]]
-- [[Hub Intel]]
-
-## Presentation and Reference
-
-- [[Encyclopedia]]
-- [[Art & Audio Direction]]
-- [[Art Asset List]]
-- [[Glossary]]
+Classless Dungeon supplied the starting design reference. This wiki now describes only this game; its original rules and prototype plans are not requirements. Earlier material remains recoverable in Git history. No title, theme, art direction, engine, detailed content roster, or numeric balance has been selected.
