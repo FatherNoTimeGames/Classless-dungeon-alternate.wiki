@@ -14,6 +14,16 @@
 
 The preliminary 3–6-month part-time target is a feasibility reference, not a schedule commitment. The developer prefers concept exploration over detailed hours estimation at this stage.
 
+## Developer Workflow and Platforms
+
+- The developer is primarily an artist who enjoys building systems and understands their logic, without coding experience. They want direct, understandable control over content and system configuration rather than depending on AI for every change.
+- Editor authoring is a production requirement to design around. The specific fields, tools, supported behaviors, and custom-editor scope remain open; this does not approve a general-purpose game editor.
+- **Primary play target:** Steam Deck / controller. Platform priority follows the developer's actual play habits.
+- **Secondary play target:** Mobile. Its release milestone and parity requirements remain open.
+- **Expected primary development device:** An Android tablet. Authoring, testing, input, and build delivery need a usable workflow on that device; this has not yet been validated.
+
+Engine selection and the implementation of editor tools remain unresolved. Earlier proposals to drop artist-oriented tools or replace Steam Deck-first priorities were recommendations, not adopted decisions.
+
 ## Design Priorities
 
 Favor meaningful combinations, readable consequences, simple data-driven content authoring, reusable assets, automated checks, and a small number of reusable systems. Procedural content must justify its engineering, testing, and balance costs; it is not automatically cheaper.
