@@ -11,14 +11,14 @@ Test one complete defense scenario: navigate to intercept enemies, fight through
 ## Accepted Scope
 
 - One player, one small authored board, one defended objective, and enemy entry points. The board is one broad gridded corridor with lateral, four-directional movement; orientation and dimensions remain open in [[Battlefield & Construction]].
-- Predictable enemy advancement and one-opponent encounter combat triggered when either side attempts to enter the other's occupied tile. Adjacency alone does not trigger combat.
+- Predictable enemy advancement and one-opponent encounter combat triggered when either side attempts to enter the other's occupied tile. Adjacency alone does not trigger combat. Initiation is free of board-action/time cost; both actors retain their tiles.
 - Test one complete combat round per board turn. Engaged enemies and status effects must not receive duplicate updates across modes; see [[Combat Timing & Actions]].
 - A meaningful-cost disengagement option preserving enemy health and applicable effects. Cost, exit position, and enemy response remain open.
 - Use-based skill progression reaching at least one development milestone during the scenario.
 - Systemic interactions shared across skills; at least one interaction must accept effects supplied by more than one skill.
 - A small effect set operating consistently across board and encounter combat; exact effects and values remain to be authored.
 - Player/objective health, finite enemies, victory, defeat, and immediate restart.
-- Controller operation for movement, targeting, menus, progression choices, and restart; readable health, statuses, skill progress, and board-time changes.
+- Controller operation for movement, targeting, menus, progression choices, and restart; readable health, statuses, skill progress, and board-time changes. The preferred encounter UI exposes combat buttons while leaving the board visible.
 - Editor controls for configuring supported content and interactions without routine gameplay-code edits.
 
 ## Initial Test Content
@@ -34,9 +34,9 @@ This is an implementation plan for later authorization. Design each step and its
 | Step | Deliverable | Dependencies and completion check |
 | --- | --- | --- |
 | 0. Authoring workflow | Select the engine and confirm a practical Android-tablet editing/testing workflow with a connected controller. Define the first content-editing controls. | No implementation until requested. The developer must be able to operate the chosen workflow. |
-| 1. Board and world turns | Lane/grid, player position, movement, wait, and one authoritative world-turn counter. Expose board dimensions and movement settings. | Broad corridor and four-directional one-tile moves are agreed. Resolve blocked/engagement attempts; menus do not advance time and movement/Wait advance one turn. |
+| 1. Board and world turns | Lane/grid, player position, movement, wait, and one authoritative world-turn counter. Expose board dimensions and movement settings. | Broad corridor and four-directional one-tile moves are agreed. Initiation and menus cost no time; ordinary movement/Wait advance one turn. Resolve other blocked moves. |
 | 2. Enemy approach and objective | Enemy entry/advance rules, fixed spawn schedule, objective damage, health, victory/defeat, restart. Editable enemy and scenario settings. | Uses Step 1. Enemies approach predictably and the scenario can end correctly without full combat. |
-| 3. Encounter combat | Contact/engagement transition, direct ability selection, basic attack, enemy response, health changes, and return to board. Editable basic attacks. | Uses Steps 1–2. An entire combat round advances the world once; the engaged enemy does not also move/attack on the board. |
+| 3. Encounter combat | Contact/engagement transition, direct ability selection, basic attack, enemy response, health changes, and return to board. Editable basic attacks. | Uses Steps 1–2. Initiation leaves positions/time unchanged; one exchange advances the world once. Do not duplicate engaged-enemy or already-resolved board actions. |
 | 4. Effects and disengagement | Shared effect state, durations/ticks, and an exit action with a cost and legal destination. Editable effects and exit settings. | Uses Step 3. An enemy can remain wounded/affected after exit; no duplicate ticks or free re-engagement actions. |
 | 5. Skill combinations | Author the three starting skill actions and the supported conditions/effects needed to combine them. Add inspectable reaction feedback and authoring controls. | Uses Step 4. One shared interaction works with multiple suppliers; changing a supported combination requires no code edit. |
 | 6. Use-based development | Qualifying practice, visible XP, one milestone per skill, earned active/passive development, and prototype reset. Editable requirements and rewards. | Uses Step 5. Actual use changes options during the scenario; failed/ineffective-action eligibility and reward timing must be specified first. |

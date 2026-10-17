@@ -10,7 +10,7 @@ The board supports movement, interception, and defense of one place. There are n
 
 The board is one broad gridded corridor with lateral movement, not a one-tile-wide track or separately partitioned lanes. Ball x Pit and Plants vs Zombies are layout references; their combat, pacing, physics, and towers are not adopted. Horizontal versus vertical presentation and exact dimensions remain open.
 
-V1 uses one authored board and predictable approach paths. The accepted starting movement model is four-directional movement, one adjacent tile per movement action, and a Wait action. Moving or waiting advances one world turn; enemy movement rates may differ.
+V1 uses one authored board and predictable approach paths. The accepted starting movement model is four-directional movement, one adjacent tile per movement action, and a Wait action. Ordinary movement or waiting advances one world turn; initiation is a zero-time exception, not completed movement. Enemy movement rates may differ.
 
 ## Encounter Contact — Confirmed
 
@@ -20,7 +20,7 @@ V1 uses one authored board and predictable approach paths. The accepted starting
 - An enemy moving into an empty tile adjacent to the player does not begin an encounter.
 - Adjacency alone does not start combat. The trigger is the attempted occupied-tile entry, not successful shared occupancy.
 
-The resulting board positions, engagement action timing, and any opening-action advantage remain unresolved in [[Combat Timing & Actions]]. Enemy routing around the player, enemy/enemy occupancy, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
+Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time; action order and detailed phase sequencing remain open in [[Combat Timing & Actions]]. Enemy routing around the player, enemy/enemy occupancy, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
 
 ## Proposals Under Exploration
 
