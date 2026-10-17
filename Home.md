@@ -2,7 +2,7 @@
 
 Design reference for an independent, small-scope game exploration derived from Classless Dungeon. The aim is a focused standalone release achievable by a solo developer, rather than a reduced version of the original game.
 
-**Current direction:** A replayability-focused game using turn-based mechanics and direct ability selection. Use-based skill development and classless combinations are key interests. A roguelite structure is under consideration; exact mechanics and persistence remain open. See [[Design Principles]].
+**Current direction:** A replayability-focused game exploring board movement into Final Fantasy-like encounter combat with direct ability selection, while protecting one place without player-placed attacking towers. Use-based skill development and classless combinations are key interests. A roguelite structure is under consideration; exact mechanics and persistence remain open. See [[Design Principles]].
 
 The copied Classless Dungeon pages are source design references, not an adopted feature list. Their confirmed rules and prototype plans describe the original design unless explicitly adopted for this project. Preserve them as reference while this project's design develops independently. Changes belong only in `FatherNoTimeGames/Classless-dungeon-alternate` and its wiki; do not synchronize them back to the original project.
 

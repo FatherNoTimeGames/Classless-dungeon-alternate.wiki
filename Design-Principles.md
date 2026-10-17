@@ -13,11 +13,12 @@
 
 ## Current Direction — Confirmed
 
-- **Format:** Turn-based mechanics with direct ability selection.
+- **Format:** Roguelike-style board movement selects engagements. Contact with an enemy begins Final Fantasy-like encounter combat with direct ability selection; the intended format is not movement and ability attacks on one tactical combat grid.
+- **Defense premise:** Protect one place. There are no player-placed attacking towers. Field construction, hazards, displacement, harvesting, and resource-funded base meta-upgrades are being explored, not yet specified or adopted as complete systems.
 - **Priority:** Replayability. A roguelite structure is under consideration, not a finalized run or persistence model.
 - **Design interest:** Skills developing through use and combining into distinctive classless play. Attribute growth is not the central appeal.
 
-The developer reset the earlier concept exploration after scope expanded. The concepts and choices below are preserved as history, not automatic requirements for this direction. Mechs are an interest, not a current requirement. Ability lists, skill interactions, progression timing, encounter structure, permanent unlocks, and the selected game concept remain open. Proposed systemic interactions are still in discussion.
+The developer reset the earlier concept exploration after scope expanded. The concepts and choices below are preserved as history, not automatic requirements for this direction. Mechs are an interest, not a current requirement. Ability lists, skill interactions, progression timing, detailed encounter rules, permanent unlocks, and the selected game concept remain open. In particular, combat-to-board time advancement, disengagement, and status behavior across both modes remain unresolved. Proposed systemic interactions are still in discussion.
 
 ## Earlier Exploration — Historical
 
