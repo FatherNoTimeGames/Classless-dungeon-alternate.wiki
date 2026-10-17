@@ -12,6 +12,12 @@ The board is one broad gridded corridor with lateral movement, not a one-tile-wi
 
 V1 uses one authored board and predictable approach paths. The accepted starting movement model is four-directional movement, one adjacent tile per movement action, and a Wait action. Ordinary movement or waiting advances one world turn; initiation is a zero-time exception, not completed movement. Enemy movement rates may differ.
 
+## Terrain Obstructions — Provisional Default
+
+Default to no authored terrain obstructions on the relatively small battlefield. Keep the playable grid free of placed terrain that blocks movement; this baseline is subject to change, not a permanent exclusion of terrain design.
+
+Board boundaries and unit occupancy still need explicit rules. Nonblocking environmental effects or hazards are not excluded by this decision, but remain optional follow-up scope under [[Prototypes]]. Player construction remains deferred from V1.
+
 ## Encounter Contact — Confirmed
 
 - The player attempting to enter an enemy-occupied tile begins an encounter.
@@ -32,9 +38,9 @@ These exit preferences do not replace the enemy's ordinary advance toward the ob
 
 An enemy having neither an ordinary escape tile nor a valid fallback hop should be extremely rare; design toward making it impossible. Never resolve this by landing on occupied, impassable, or out-of-bounds tiles.
 
-Static board layout alone cannot establish availability under all enemy/player occupancy. Consider borders, chokepoints, unit crowding, spawn placement, and the availability/lifetime of blocking terrain or future constructions together. Decide which obstructions persist across turns, encounters, or stages; do not assume permanent blocking. Define and validate an availability rule before claiming an escape guarantee. No reservation, placement restriction, obstruction lifetime, or blocking fallback has yet been selected.
+Static board layout alone cannot establish availability under all enemy/player occupancy. Under the no-authored-obstruction baseline, first consider borders, unit crowding, and spawn placement. If blocking terrain or constructions are introduced later, assess chokepoints and obstruction availability/lifetime together. Decide which obstructions persist across turns, encounters, or stages; do not assume permanent blocking. Define and validate an availability rule before claiming an escape guarantee. No reservation, placement restriction, obstruction lifetime, or blocking fallback has yet been selected.
 
-V1 defers player construction, so first evaluate authored terrain and unit occupancy. Any later construction system must be checked against the same escape requirement; persistent obstructions must not silently defeat it.
+V1 defers player construction and defaults to no authored blocking terrain, so first evaluate board boundaries and unit occupancy. Any later construction system must be checked against the same escape requirement; persistent obstructions must not silently defeat it.
 
 ## Proposals Under Exploration
 
@@ -45,7 +51,7 @@ Barricades and persistent hazardous ground are examples, not a committed constru
 ## Open Rules
 
 - Board dimensions/orientation, blocked moves, enemy approach/spawn rules, and occupancy conflicts.
-- Whether terrain layouts are authored, selected from a pool, generated, or some combination.
+- If terrain obstructions are reconsidered later, their layouts, generation/authoring method, and escape-availability constraints.
 - Construction costs, placement limits, action cost, durability, removal, and repairs.
 - Enemy behavior when routes are blocked: attacking obstacles, rerouting, or restricted placement.
 - Hazard activation: entry, remaining on a tile, another trigger, or an explicit combination.
