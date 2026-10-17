@@ -28,6 +28,10 @@ Working content targets accepted for V1: three skills, each with a starting acti
 
 Prototype progression resets on restart for controlled comparisons. This does not decide final-game persistence.
 
+### Roster Review
+
+The developer is considering five movement/behavior test cases: normal, slow, fast, disengaging, and hop-prioritizing. The earlier three-type target and fast-plus-disengagement pairing are under review; a revised roster and special-hop permissions have not yet been agreed. Keep board movement rate, combat Speed, and special behaviors independently authorable so they can be tested separately before combinations are added.
+
 ## Ordered Implementation Steps
 
 This is an implementation plan for later authorization. Design each step and its interactions before coding it. Editable fields and controller interaction accompany the system they support, rather than waiting until the last step.

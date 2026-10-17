@@ -25,6 +25,20 @@ The specified board-movement profiles are:
 
 These describe board traversal, not the combat Speed value used for action order. Enemy-type assignments, movement phase/progress, and blocked-turn accounting remain open. The player retains the one-tile-per-movement-action baseline.
 
+### Ordinary Approach Priority — Confirmed
+
+1. Advance directly toward the objective.
+2. Prefer a valid diagonal detour around a blocker, paying its two-step cost.
+3. Move sideways to find a route.
+4. Use the conditional overtaking hop only when eligible.
+5. Otherwise wait.
+
+Respect each unit's available movement allowance; this priority does not grant extra steps. Enemies do not normally choose backward movement toward spawn during approach. Backward disengagement remains separately allowed under its exit priorities.
+
+An empty tile behind the enemy still prevents the ordinary fallback hop, even though the approach behavior does not choose to retreat into it. Hopping is an absolute last resort: do not treat an unpreferred backward step as a blocked tile. If no forward/sideways route exists but the rear is open, the enemy waits instead of hopping.
+
+A dedicated enemy that prioritizes hopping is under consideration as a separate authored exception, not an alteration of these default rules. Its permissions and inclusion in V1 are not yet agreed.
+
 ### Conditional Overtaking Hop
 
 A faster enemy may hop over a slower enemy in front of it only when all other movement directions are blocked. An available ordinary alternative prevents this hop; it is not normal passing or a general permission to leap units. Units still cannot share a landing tile.
