@@ -1,30 +1,59 @@
 [[Home]] > [[Prototypes]]
 
-# Prototypes and Validation
+# V1 Prototype
 
-**Status: Proposed design-validation sequence. No playable prototype or implementation has been authorized.**
+**Status: Accepted prototype feature scope. Implementation has not been authorized.** Exact mechanics are being specified system by system. Prototype baselines are experiments, not validated final-game rules.
 
-## First: Paper Encounter
+## Purpose
 
-Use one board, one defended objective, and a small set of approaching enemies. Walk through movement, engagement, combat rounds, statuses, and a possible disengagement.
+Test one complete defense scenario: navigate to intercept enemies, fight through directly selected abilities, develop skills through use, combine their effects, and protect the objective.
 
-Evaluate:
+## Accepted Scope
 
-- Does choosing which enemy to intercept matter?
-- Can delaying or leaving an enemy be a useful alternative to killing it immediately?
-- Is the proposed shared clock predictable across both modes?
-- Can a small combination of skills change those decisions?
+- One player, one small authored board, one defended objective, and enemy entry points. The preliminary board vision is a single horizontal or vertical lane with a dense grid; width and movement rules remain open in [[Battlefield & Construction]].
+- Predictable enemy advancement and contact-triggered, one-opponent encounter combat.
+- Test one complete combat round per board turn. Engaged enemies and status effects must not receive duplicate updates across modes; see [[Combat Timing & Actions]].
+- A meaningful-cost disengagement option preserving enemy health and applicable effects. Cost, exit position, and enemy response remain open.
+- Use-based skill progression reaching at least one development milestone during the scenario.
+- Systemic interactions shared across skills; at least one interaction must accept effects supplied by more than one skill.
+- A small effect set operating consistently across board and encounter combat; exact effects and values remain to be authored.
+- Player/objective health, finite enemies, victory, defeat, and immediate restart.
+- Controller operation for movement, targeting, menus, progression choices, and restart; readable health, statuses, skill progress, and board-time changes.
+- Editor controls for configuring supported content and interactions without routine gameplay-code edits.
 
-Record assumptions as testing baselines. Do not treat an illustrative map, enemy, ability, or number as approved content.
+## Initial Test Content
 
-## If Implementation Is Requested
+Working content targets accepted for V1: three skills, each with a starting action and one earned development; three enemy types (basic, fast objective threat, durable); and one short scenario with a fixed spawn sequence for comparisons. These are prototype targets, not a release content quota. The specific skill roster and numerical content remain open.
 
-Proposed order:
+Prototype progression resets on restart for controlled comparisons. This does not decide final-game persistence.
 
-1. Build the smallest board/encounter loop and test its pacing.
-2. Add a small set of use-based skills and shared interactions; compare distinct builds against the same threats.
-3. Test field construction and harvesting separately before committing them to the minimum game.
-4. Define run rewards and persistence, then assess replayability and content needs.
-5. Set production milestones, release scope, presentation requirements, and a realistic schedule from the validated concept.
+## Ordered Implementation Steps
 
-At each gate, review enjoyment, clarity, development effort, and AI usage. Revise or stop a weak direction before expanding content. No art production, procedural generator, content count, or engine choice is committed by this sequence.
+This is an implementation plan for later authorization. Design each step and its interactions before coding it. Editable fields and controller interaction accompany the system they support, rather than waiting until the last step.
+
+| Step | Deliverable | Dependencies and completion check |
+| --- | --- | --- |
+| 0. Authoring workflow | Select the engine and confirm a practical Android-tablet editing/testing workflow with a connected controller. Define the first content-editing controls. | No implementation until requested. The developer must be able to operate the chosen workflow. |
+| 1. Board and world turns | Lane/grid, player position, movement, wait, and one authoritative world-turn counter. Expose board dimensions and movement settings. | Agree lane meaning and movement costs first. Menus do not advance time; each accepted board action advances the expected amount. |
+| 2. Enemy approach and objective | Enemy entry/advance rules, fixed spawn schedule, objective damage, health, victory/defeat, restart. Editable enemy and scenario settings. | Uses Step 1. Enemies approach predictably and the scenario can end correctly without full combat. |
+| 3. Encounter combat | Contact/engagement transition, direct ability selection, basic attack, enemy response, health changes, and return to board. Editable basic attacks. | Uses Steps 1–2. An entire combat round advances the world once; the engaged enemy does not also move/attack on the board. |
+| 4. Effects and disengagement | Shared effect state, durations/ticks, and an exit action with a cost and legal destination. Editable effects and exit settings. | Uses Step 3. An enemy can remain wounded/affected after exit; no duplicate ticks or free re-engagement actions. |
+| 5. Skill combinations | Author the three starting skill actions and the supported conditions/effects needed to combine them. Add inspectable reaction feedback and authoring controls. | Uses Step 4. One shared interaction works with multiple suppliers; changing a supported combination requires no code edit. |
+| 6. Use-based development | Qualifying practice, visible XP, one milestone per skill, earned active/passive development, and prototype reset. Editable requirements and rewards. | Uses Step 5. Actual use changes options during the scenario; failed/ineffective-action eligibility and reward timing must be specified first. |
+| 7. Complete V1 evaluation | Tune the fixed scenario, all three enemy types and skill developments; verify controller flow, readable state, and developer authoring. | Compare distinct builds against identical threats. Validate interception, leaving enemies unfinished, progression, and independent content editing before expansion. |
+
+Steps describe deliverables; they do not approve unresolved rules in other pages. Record chosen values as testing baselines and use a short paper walkthrough before implementing the shared clock.
+
+## Optional Follow-Up
+
+One fixed hazard and one displacement ability can test additional board/combat interactions after the core loop works. Their detailed rules are not part of the accepted base implementation.
+
+## Deferred from V1
+
+Player construction, harvesting, base meta-upgrades, procedural maps, a large equipment system, polished art, and final persistence. These remain possible game systems; deferral is specific to this prototype. Attacking towers remain excluded from the game.
+
+## Evaluation Gate
+
+V1 succeeds when leaving an enemy unfinished is sometimes useful, different skill combinations change decisions against the same threats, use-based development changes options during play, board progression is understandable, and the developer can tune/author supported content independently.
+
+At each step, review clarity, enjoyment where playable, effort, and AI usage. A working loop is a reason to evaluate, not automatically to add more systems.

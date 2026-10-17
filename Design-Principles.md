@@ -35,11 +35,11 @@ Vampire Survivors' early versions, Ball x Pit, and Loop Hero are references for 
 | Classification | Current status |
 | --- | --- |
 | Essential direction | Board interception, a defended objective, direct turn-based encounter choices, use-based skill development, and replayable classless combinations. Exact release requirements remain to be defined. |
-| Optional candidates | Field construction, hazards, and harvesting are under discussion. Their place in the minimum game is not decided. |
-| Deferred | No expansion feature list has been committed. Validate the core loop before adding content breadth. |
+| Optional candidates | A fixed hazard and displacement are optional follow-up tests after the V1 core loop. Final release scope remains open. |
+| Deferred | V1 postpones player construction, harvesting, base meta-upgrades, procedural maps, a large equipment system, polished art, and final persistence. This is not their exclusion from the eventual game. |
 | Excluded | Player-placed attacking towers; modifications to the original Classless Dungeon repository/wiki; unapproved implementation or asset generation. |
 
-Shared timing, disengagement rules, displacement behavior, resource economies, base meta-upgrades, and run persistence remain proposals or open work in their owning pages.
+[[Prototypes]] owns the accepted V1 scope and ordered implementation plan. V1 tests a shared clock and includes disengagement and use-based skill development; detailed mechanics remain open. Displacement behavior, resource economies, base meta-upgrades, and final run persistence are not finalized.
 
 ## Project Independence
 

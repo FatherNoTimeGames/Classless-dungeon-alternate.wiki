@@ -4,7 +4,7 @@ Design reference for an untitled, small-scope standalone game. The project is in
 
 ## Current Direction
 
-Move around a board to intercept approaching enemies before they reach a place you must protect. Contact with an enemy begins Final Fantasy-like, menu-based turn-based combat with directly selected abilities.
+Move around a board to intercept approaching enemies before they reach a place you must protect. The preliminary V1 layout is one horizontal or vertical lane with a dense grid; width and orientation remain open. Contact with an enemy begins Final Fantasy-like, menu-based turn-based combat with directly selected abilities.
 
 Skills improve through use. The central appeal is developing a few skills together into distinctive classless combinations. Explore synergy through shared effects and resources, rather than requiring a bespoke unlock for each skill pairing.
 
@@ -22,7 +22,7 @@ Gameplay and UI are controller-first, with Steam Deck as the primary play device
 - [[Battlefield & Construction]] — proposed field preparation, hazards, and displacement.
 - [[Resources]] — proposed harvesting and resource spending.
 - [[Run Structure & Progression]] — replayability, persistence, and base development.
-- [[Prototypes]] — proposed validation sequence; no implementation commitment.
+- [[Prototypes]] — accepted V1 scope, implementation steps, and evaluation gates; coding is not yet authorized.
 - [[Open Questions]] — decisions needed before rules are complete.
 - [[Documentation Workflow]] — status labels, preservation, commits, and audits.
 

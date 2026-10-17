@@ -8,7 +8,7 @@
 
 The developer proposed harvesting resources to fund field constructions and upgrades to the defended base. Base upgrades would be meta-progression; field constructions would affect the current defense.
 
-Harvesting could compete with movement and combat for time under the shared-clock proposal. Harvesting locations, supply, timing, yields, interruption, and collection method remain unspecified.
+Harvesting and base meta-upgrades are deferred from V1 under [[Prototypes]]. In a later version, harvesting could compete with movement and combat for world turns. Harvesting locations, supply, timing, yields, interruption, and collection method remain unspecified.
 
 ## Economy Decisions
 

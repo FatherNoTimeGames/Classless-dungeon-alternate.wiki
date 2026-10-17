@@ -15,7 +15,7 @@ The defense premise is protecting one place, not building attacking towers. The 
 
 Read approaching threats, choose an interception, use a developing skill combination, then decide whether to finish the enemy or disengage to address another threat. Between engagements, movement and possible field preparation compete for time.
 
-The shared clock and disengagement model are proposals owned by [[Combat Timing & Actions]]. Do not assume combat freezes the board or advances it until that model is agreed.
+V1 tests one combat round per board turn and includes disengagement; detailed sequencing, costs, and exit rules remain open in [[Combat Timing & Actions]]. These prototype baselines do not finalize the released game's timing rules.
 
 ## Unresolved Encounter Rules
 

@@ -2,11 +2,11 @@
 
 # Combat Timing & Actions
 
-**Status: Proposed testing baseline, not a confirmed clock or validated rule.**
+**Status: Accepted V1 testing baseline. The model is unvalidated and is not a finalized rule for the released game.**
 
-## Shared Clock Proposal
+## V1 Shared Clock Baseline
 
-A complete combat round advances the board by one world turn. Moving, waiting, harvesting, or constructing on the board would also advance time. Thinking and navigating menus would not.
+A complete combat round advances the board by one world turn. V1 board movement and waiting also advance time; exact movement rules remain open. Thinking and navigating menus do not advance time. Harvesting and construction are deferred from V1; their future time costs remain open.
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 

@@ -7,7 +7,8 @@ Only questions for the current game belong here. A proposal or question is not a
 | Topic | Decision needed | Owning page |
 | --- | --- | --- |
 | Objective | What is protected, how enemies damage it, and what ends the defense. | [[Combat Overview]] |
-| Shared clock | Whether combat advances the board; round length, ordering, and simultaneous events. | [[Combat Timing & Actions]] |
+| Board movement | Single-lane width/orientation, grid movement, contact, occupancy, and interception. | [[Battlefield & Construction]] |
+| Shared clock | V1 tests one complete combat round per board turn; define ordering, movement costs, and simultaneous events. | [[Combat Timing & Actions]] |
 | Engagement | Contact rules, encounter size, enemy responses, and reinforcements. | [[Combat Overview]] |
 | Disengagement | Cost, enemy response, exit position, and re-engagement. | [[Combat Timing & Actions]] |
 | Cross-mode effects | Durations, ticks, stacking, Slow, offscreen kills, and reaction limits. | [[Status Stacking & Control]] |
@@ -18,4 +19,4 @@ Only questions for the current game belong here. A proposal or question is not a
 | Authoring workflow | Editor controls for artist-led system building; Android-tablet authoring/testing with a connected controller, and build delivery. Tooling and mobile release scope need definition and validation. | [[Design Principles]], [[Prototypes]] |
 | Production | Minimum complete game, theme, art requirements, engine, and milestone scope. | [[Design Principles]], [[Prototypes]] |
 
-The next proposed validation is a paper encounter, not implementation. Clock, disengagement, and cross-mode status rules should be considered together because each changes the value of the others.
+The developer has requested system-by-system design following the implementation order in [[Prototypes]], starting with board movement and world turns. Implementation itself is not authorized. Walk through the clock, disengagement, and cross-mode status interactions on paper before coding; each changes the value of the others.

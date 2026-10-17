@@ -6,7 +6,7 @@
 
 Skills develop through use. Several chosen skills should improve together and create distinctive classless play. Growing an attribute array is not the main appeal.
 
-Directly selected abilities express the skills in encounter combat. Skill roster, levels, unlock cadence, ability acquisition, and progression across runs remain open. No numeric progression formula or skill cap is selected.
+Directly selected abilities express the skills in encounter combat. V1 targets three skills, each with a starting action and one earned development. Specific skills, practice eligibility, levels, reward timing, and acquisition rules remain open. Prototype progression resets on restart; final-game persistence is unresolved. No numeric progression formula or final skill cap is selected. See [[Prototypes]] for scope and implementation order.
 
 ## Systemic Synergy Proposal
 
