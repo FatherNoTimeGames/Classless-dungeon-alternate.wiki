@@ -43,13 +43,34 @@ This rule leaves room for faster and reactive/slower builds. Exact Speed values,
 
 Disengagement destinations must respect occupancy. Ending an encounter while adjacent must not restart it solely because of proximity; an immediate enemy movement attempt into the player's tile remains a separate sequencing case to resolve.
 
-## Disengagement — Capability and Open Rules
+## Disengagement — Confirmed Rules
 
-Player disengagement is in V1 scope. Specific enemy types must also be capable of attempting disengagement and choosing to do so; this is not a universal behavior for every enemy. V1 uses the existing fast objective-focused enemy as the escape test case: it can try to disengage to resume advancing toward the objective. Its decision conditions and detailed escape ability remain open; no additional enemy archetype is required.
+Player disengagement is in V1 scope. Specific enemy types can attempt and choose disengagement; this is not universal behavior. V1 uses the existing fast objective-focused enemy to test escaping and resuming its approach. Its decision conditions remain open; no fourth enemy type is required.
 
-Feint-like abilities could let the player address another threat while leaving an enemy wounded or affected. Enemy disengagement likewise needs defined action timing, success conditions, positions, and subsequent board behavior; the capability does not imply guaranteed escape.
+- Disengagement uses the actor's combat action and resolves in the normal Speed order.
+- Successful disengagement ends the encounter and relocates the escaping actor. The other actor keeps its tile.
+- Normally relocate one tile up, down, left, or right to an unoccupied destination; no diagonal step. The player chooses their exit. Enemies use the preference below.
+- Relocation replaces the escaping actor's ordinary board movement for that exchange; it does not grant an extra movement update.
+- Adjacency after exit does not automatically restart combat.
+- Player and enemy disengagement abilities have a **five-world-turn cooldown as an initial testing baseline**, tunable. Encounter transitions must not reset the remaining cooldown. Exact cooldown-start and tick boundaries remain open.
 
-Define the action/time cost, enemy response, destination, re-engagement conditions, and whether the enemy resumes advancing immediately. Prevent repeated engagement/disengagement from creating free attacks or other free actions. No specific player Feint or enemy escape ability is authored. Resource charging/refunds for canceled actions remain open.
+These rules do not yet decide escape success/failure, additional resource costs, canceled-action refunds, or all blocked-exit cases. No complete Feint/escape ability definition is authored.
+
+### Enemy Exit Preference — Confirmed
+
+This preference applies to disengagement relocation, not ordinary approach movement. For a left-to-right approach toward the objective:
+
+1. Prefer an available up/down exit (sideways relative to the approach).
+2. If neither is available, prefer an available right exit toward the objective.
+3. Otherwise use an available left exit toward spawn.
+
+Rotate those relationships for a vertical layout. Tie-breaking between two sideways exits remains open. Evaluate available exits before considering the hop exception.
+
+### V1 Player-Hop Exception — Confirmed Direction
+
+Enemies do not hop over the player by default. If there is no other exit and the player occupies the only escape route, the enemy can hop over the player. This is an exception to the usual adjacent-tile exit, not general jumping over obstacles or other enemies.
+
+Exact landing distance, landing validity, and behavior if the space beyond the player is blocked or out of bounds still need authoring. The exception does not permit occupying the player's tile.
 
 ## Pending Actions After Successful Disengagement — Confirmed
 

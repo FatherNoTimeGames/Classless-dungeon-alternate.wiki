@@ -20,7 +20,13 @@ V1 uses one authored board and predictable approach paths. The accepted starting
 - An enemy moving into an empty tile adjacent to the player does not begin an encounter.
 - Adjacency alone does not start combat. The trigger is the attempted occupied-tile entry, not successful shared occupancy.
 
-Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time; action order and detailed phase sequencing remain open in [[Combat Timing & Actions]]. Enemy routing around the player, enemy/enemy occupancy, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
+Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time. Speed determines action order; detailed world-turn sequencing remains open in [[Combat Timing & Actions]]. Enemy routing around the player, enemy/enemy occupancy, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
+
+## Disengagement Movement
+
+Successful disengagement normally moves the escaping actor to an unoccupied up/down/left/right tile as its action, with no extra ordinary board move in that exchange. Enemy exits prefer sideways, then toward the objective, then toward spawn. Only when no other exit exists and the player blocks the sole route may a V1 enemy hop over the player; landing details remain open. [[Combat Timing & Actions]] owns the complete rules and five-world-turn cooldown baseline.
+
+These exit preferences do not replace the enemy's ordinary advance toward the objective.
 
 ## Proposals Under Exploration
 
