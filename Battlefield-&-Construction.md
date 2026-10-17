@@ -10,13 +10,32 @@ The board supports movement, interception, and defense of one place. There are n
 
 The board is one broad gridded corridor with lateral movement, not a one-tile-wide track or separately partitioned lanes. Ball x Pit and Plants vs Zombies are layout references; their combat, pacing, physics, and towers are not adopted. Horizontal versus vertical presentation and exact dimensions remain open. Keep movement and exit rules orientation-independent. Four possible approach-direction stage variants could later imply that the objective is surrounded; this is an exploratory presentation/content idea, not four simultaneous lanes or an increase to V1's one-board scope.
 
-V1 uses one authored board and predictable approach paths. The accepted starting movement model is four-directional movement, one adjacent tile per movement action, and a Wait action. Ordinary movement or waiting advances one world turn; initiation is a zero-time exception, not completed movement. Enemy movement rates may differ.
+V1 uses one authored board and predictable approach paths. The accepted player movement model is four-directional movement, one adjacent tile per movement action, and a Wait action. Ordinary movement or waiting advances one world turn; initiation is a zero-time exception, not completed movement. Enemy movement rates may differ.
+
+## Shared Occupancy and Enemy Movement Rates — Confirmed
+
+Keep movement rules as consistent across units as possible. Units cannot occupy the same tile and block one another; enemies do not pass through or stack with other enemies by default.
+
+The specified board-movement profiles are:
+
+| Profile | Board movement rate |
+| --- | --- |
+| Fast enemy | Two tiles per world turn. |
+| Slow enemy | One tile per two world turns. |
+
+These describe board traversal, not the combat Speed value used for action order. Enemy-type assignments, movement phase/progress, and blocked-turn accounting remain open. The player retains the one-tile-per-movement-action baseline.
+
+### Conditional Overtaking Hop
+
+A faster enemy may hop over a slower enemy in front of it only when all other movement directions are blocked. An available ordinary alternative prevents this hop; it is not normal passing or a general permission to leap units. Units still cannot share a landing tile.
+
+Define the hop's exact destination, movement-budget cost, handling of unavailable landing space, and whether every unequal-rate pairing qualifies. Keep this ordinary-board-movement exception distinct from the already agreed emergency player-hop during disengagement. The latter is not removed by this decision.
 
 ## Terrain Obstructions — Provisional Default
 
 Default to no authored terrain obstructions on the relatively small battlefield. Keep the playable grid free of placed terrain that blocks movement; this baseline is subject to change, not a permanent exclusion of terrain design.
 
-Board boundaries and unit occupancy still need explicit rules. Nonblocking environmental effects or hazards are not excluded by this decision, but remain optional follow-up scope under [[Prototypes]]. Player construction remains deferred from V1.
+Board boundaries and movement-conflict resolution still need explicit rules. Units occupy separate tiles and block one another. Nonblocking environmental effects or hazards are not excluded by this decision, but remain optional follow-up scope under [[Prototypes]]. Player construction remains deferred from V1.
 
 ## Encounter Contact — Confirmed
 
@@ -26,7 +45,7 @@ Board boundaries and unit occupancy still need explicit rules. Nonblocking envir
 - An enemy moving into an empty tile adjacent to the player does not begin an encounter.
 - Adjacency alone does not start combat. The trigger is the attempted occupied-tile entry, not successful shared occupancy.
 
-Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time. Speed determines action order; detailed world-turn sequencing remains open in [[Combat Timing & Actions]]. Enemy routing around the player, enemy/enemy occupancy, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
+Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time. Speed determines action order; detailed world-turn sequencing remains open in [[Combat Timing & Actions]]. Enemy routing around the player, resolution of competing moves, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
 
 ## Disengagement Movement
 
@@ -50,7 +69,7 @@ Barricades and persistent hazardous ground are examples, not a committed constru
 
 ## Open Rules
 
-- Board dimensions/orientation, blocked moves, enemy approach/spawn rules, and occupancy conflicts.
+- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, competing moves, and overtaking-hop details.
 - If terrain obstructions are reconsidered later, their layouts, generation/authoring method, and escape-availability constraints.
 - Construction costs, placement limits, action cost, durability, removal, and repairs.
 - Enemy behavior when routes are blocked: attacking obstacles, rerouting, or restricted placement.

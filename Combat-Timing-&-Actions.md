@@ -6,7 +6,7 @@
 
 ## V1 Shared Clock Baseline
 
-A complete combat round advances the board by one world turn. V1 four-directional movement covers one adjacent tile per action; a movement or Wait action advances one world turn. Attempting occupied-tile entry initiates combat without spending a board action or advancing time; unrelated blocked moves remain open. Thinking and navigating menus do not advance time. Harvesting and construction are deferred from V1; their future time costs remain open.
+A complete combat round advances the board by one world turn. V1 player movement covers one adjacent tile per action in four directions; a movement or Wait action advances one world turn. Enemy board-movement profiles include two tiles per turn and one tile per two turns; movement progress and phases remain open in [[Battlefield & Construction]]. Attempting occupied-tile entry initiates combat without spending a board action or advancing time; unrelated blocked moves remain open. Thinking and navigating menus do not advance time. Harvesting and construction are deferred from V1; their future time costs remain open.
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
@@ -68,7 +68,7 @@ Tie-breaking between two sideways exits remains open. Evaluate available exits b
 
 ### V1 Player-Hop Exception — Confirmed Direction
 
-Enemies do not hop over the player by default. If there is no other exit and the player occupies the only escape route, the enemy can hop over the player. This is an exception to the usual adjacent-tile exit, not general jumping over obstacles or other enemies.
+Enemies do not hop over the player by default. If there is no other exit and the player occupies the only escape route, the enemy can hop over the player. This is an exception to the usual adjacent-tile exit. It does not grant general jumping over obstacles or enemies; the separate conditional faster-over-slower board hop is owned by [[Battlefield & Construction]].
 
 The hop lands exactly one tile beyond the player in the jump direction. That landing tile must be empty, traversable, and within the board; otherwise the hop is unavailable. The exception never permits occupying the player's tile.
 

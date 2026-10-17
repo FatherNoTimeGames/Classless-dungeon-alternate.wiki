@@ -10,8 +10,9 @@ Test one complete defense scenario: navigate to intercept enemies, fight through
 
 ## Accepted Scope
 
-- One player, one small authored board, one defended objective, and enemy entry points. The board is one broad gridded corridor with lateral, four-directional movement; orientation and dimensions remain open in [[Battlefield & Construction]]. Default to no authored terrain obstructions on this small board, subject to later reassessment.
-- Predictable enemy advancement and one-opponent encounter combat triggered when either side attempts to enter the other's occupied tile. Adjacency alone does not trigger combat. Initiation is free of board-action/time cost; both actors retain their tiles.
+- One player, one small authored board, one defended objective, and enemy entry points. The board is one broad gridded corridor with lateral, four-directional movement. Units occupy separate tiles and block one another; orientation and dimensions remain open in [[Battlefield & Construction]]. Default to no authored terrain obstructions on this small board, subject to later reassessment.
+- Predictable enemy advancement, including specified fast (two tiles/turn) and slow (one tile/two turns) movement profiles. A faster enemy can hop a slower enemy in front only when all other movement directions are blocked; destination/cost and pairing coverage remain open. These movement rates do not set combat Speed.
+- One-opponent encounter combat triggered when either side attempts to enter the other's occupied tile. Adjacency alone does not trigger combat. Initiation is free of board-action/time cost; both actors retain their tiles.
 - Test one complete combat round per board turn. Higher Speed acts first, player wins ties, and Speed changes order rather than action count. Show expected order before commitment. Engaged enemies and status effects must not receive duplicate updates across modes; see [[Combat Timing & Actions]].
 - Disengagement uses the combat action in Speed order and preserves enemy health/applicable effects. Normally exit to an unoccupied up/down/left/right tile, without an extra ordinary board move. Enemy exit preferences and the exceptional player-hop are defined in [[Combat Timing & Actions]]. Test five-world-turn cooldowns for player/enemy escape abilities; success, cooldown boundaries, and preventing blocked fallback escapes remain open.
 - Use-based skill progression reaching at least one development milestone during the scenario.
@@ -59,6 +60,8 @@ Player construction, harvesting, base meta-upgrades, procedural maps, a large eq
 - Test relative exit preferences under horizontal and vertical layouts without committing four stages to V1.
 - Confirm the hop lands exactly one tile beyond the player and never lands on occupied, impassable, or off-board space.
 - Under the no-authored-obstruction baseline, stress borders and unit crowding for situations with no valid ordinary exit or fallback hop. Revisit narrow passages if blocking terrain is introduced. The goal is to eliminate these situations; no tested guarantee exists yet.
+
+The overtaking-hop test must also cover a fast enemy behind a slower one: ordinary alternatives available versus all other directions blocked, valid versus occupied landing space, and contact with the player during a multi-tile move. Do not conflate board overtaking with disengagement's emergency player-hop.
 
 ## Evaluation Gate
 
