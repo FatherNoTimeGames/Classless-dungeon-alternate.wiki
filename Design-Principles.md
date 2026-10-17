@@ -17,6 +17,9 @@
 - **During play:** Occasional consequential interventions.
 - **Combination structure:** Select components under a small capacity limit. Spatial placement and connection are not the initial basis for combination building; component types and the capacity model remain open.
 
+- **Threat responses:** Threats generally permit several effective responses with different strengths and costs, rather than requiring a particular counter.
+- **Interventions:** Primarily direct tools already operating in the build, such as their target, timing, or resource commitment. This is a relationship between build and control, not a commitment to any specific example mechanic.
+
 These choices establish the intended player experience, not a selected game concept. They do not yet specify automated behavior, intervention types, real-time pacing, run structure, or permanent progression.
 
 ## Open Design Work
@@ -28,7 +31,7 @@ Once selected, define the minimum complete game and classify features as Essenti
 ## Design Workflow — Confirmed
 
 - Remain in design/documentation mode until implementation is explicitly requested. Do not code, scaffold, generate assets, or build prototypes yet.
-- Reread relevant wiki pages before recommending changes. Ask exactly two related design questions per round, each with a recommendation, reasoning, costs, tradeoffs, and scope implications. Recommendations remain unconfirmed until agreed.
+- Reread relevant wiki pages before recommending changes. Use a flexible discussion structure that advances concept exploration without drawing out preliminary questions. Ask focused questions when useful and explain recommendations, costs, tradeoffs, and scope implications. The earlier exactly-two-questions cadence is superseded. Recommendations remain unconfirmed until agreed.
 - Document complete agreed entries automatically, update their direct dependencies, review the actual diff for preservation and consistency, then commit and push to this alternate wiki. Keep incomplete entries in discussion.
 - Distinguish Confirmed Rules, Testing Baselines, Open Questions, and Deferred Features. Preserve relevant prior decisions and rationale; use concise documentation and prefer existing pages.
 - Verify the destination remote before the first push. Never modify or push to the original project's repository/wiki. Audit consistency and preservation across the whole wiki after every ten wiki commits.
