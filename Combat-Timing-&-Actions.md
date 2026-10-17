@@ -6,7 +6,7 @@
 
 ## V1 Shared Clock Baseline
 
-A complete combat round advances the board by one world turn. V1 board movement and waiting also advance time; exact movement rules remain open. Thinking and navigating menus do not advance time. Harvesting and construction are deferred from V1; their future time costs remain open.
+A complete combat round advances the board by one world turn. V1 four-directional movement covers one adjacent tile per action; a movement or Wait action advances one world turn. Costs/outcomes for blocked or encounter-triggering movement attempts remain open. Thinking and navigating menus do not advance time. Harvesting and construction are deferred from V1; their future time costs remain open.
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
@@ -20,6 +20,12 @@ The proposed round contains both the player's action and the engaged enemy's res
 - State which actors advance and resolve simultaneous deaths, arrivals, and objective attacks in a predictable order.
 
 These requirements constrain a shared-clock design; they do not settle its detailed sequencing.
+
+## Engagement Transition — Open Timing
+
+An occupied-tile entry attempt triggers combat; becoming adjacent does not. Define whether that attempted step consumes a world turn or is incorporated into the first combat round, how the remaining board updates are handled, and where both actors remain. Neither initiating side has an agreed free opening attack.
+
+Disengagement destinations must respect occupancy. Ending an encounter while adjacent must not restart it solely because of proximity; an immediate enemy movement attempt into the player's tile remains a separate sequencing case to resolve.
 
 ## Disengagement Proposal
 

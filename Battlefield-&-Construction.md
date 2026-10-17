@@ -6,11 +6,21 @@
 
 The board supports movement, interception, and defense of one place. There are no player-placed attacking towers.
 
-## Preliminary V1 Board Vision
+## V1 Board and Movement
 
-One horizontal or vertical lane with a denser grid, using Ball x Pit and Plants vs Zombies as layout references. Orientation, dimensions, and the meaning of lane width remain open; the references do not adopt their combat, real-time pacing, physics, or tower systems.
+The board is one broad gridded corridor with lateral movement, not a one-tile-wide track or separately partitioned lanes. Ball x Pit and Plants vs Zombies are layout references; their combat, pacing, physics, and towers are not adopted. Horizontal versus vertical presentation and exact dimensions remain open.
 
-V1 uses one authored board and predictable approach paths. Clarify whether the lane is one tile wide or a wider corridor allowing lateral movement before specifying movement, contact, and interception.
+V1 uses one authored board and predictable approach paths. The accepted starting movement model is four-directional movement, one adjacent tile per movement action, and a Wait action. Moving or waiting advances one world turn; enemy movement rates may differ.
+
+## Encounter Contact — Confirmed
+
+- The player attempting to enter an enemy-occupied tile begins an encounter.
+- An enemy attempting to enter the player's occupied tile begins an encounter.
+- Moving into an empty tile adjacent to an enemy does not begin an encounter.
+- An enemy moving into an empty tile adjacent to the player does not begin an encounter.
+- Adjacency alone does not start combat. The trigger is the attempted occupied-tile entry, not successful shared occupancy.
+
+The resulting board positions, engagement action timing, and any opening-action advantage remain unresolved in [[Combat Timing & Actions]]. Enemy routing around the player, enemy/enemy occupancy, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
 
 ## Proposals Under Exploration
 
@@ -20,7 +30,7 @@ Barricades and persistent hazardous ground are examples, not a committed constru
 
 ## Open Rules
 
-- Board dimensions, movement adjacency, traversal cost, and enemy approach/spawn rules.
+- Board dimensions/orientation, blocked moves, enemy approach/spawn rules, and occupancy conflicts.
 - Whether terrain layouts are authored, selected from a pool, generated, or some combination.
 - Construction costs, placement limits, action cost, durability, removal, and repairs.
 - Enemy behavior when routes are blocked: attacking obstacles, rerouting, or restricted placement.

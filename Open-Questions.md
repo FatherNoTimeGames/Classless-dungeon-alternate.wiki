@@ -7,9 +7,9 @@ Only questions for the current game belong here. A proposal or question is not a
 | Topic | Decision needed | Owning page |
 | --- | --- | --- |
 | Objective | What is protected, how enemies damage it, and what ends the defense. | [[Combat Overview]] |
-| Board movement | Single-lane width/orientation, grid movement, contact, occupancy, and interception. | [[Battlefield & Construction]] |
+| Board movement | Broad corridor and occupied-tile contact are agreed; define dimensions/orientation, blocked moves, enemy routes, and occupancy conflicts. | [[Battlefield & Construction]] |
 | Shared clock | V1 tests one complete combat round per board turn; define ordering, movement costs, and simultaneous events. | [[Combat Timing & Actions]] |
-| Engagement | Contact rules, encounter size, enemy responses, and reinforcements. | [[Combat Overview]] |
+| Engagement | Resolve occupied-tile entry timing/positions, opening turns, enemy responses, and additional arrivals during V1 one-opponent combat. | [[Combat Overview]] |
 | Disengagement | Cost, enemy response, exit position, and re-engagement. | [[Combat Timing & Actions]] |
 | Cross-mode effects | Durations, ticks, stacking, Slow, offscreen kills, and reaction limits. | [[Status Stacking & Control]] |
 | Skill development | Roster, useful practice, awards, milestones, acquisition, and loadout limits. | [[Skills & Proficiencies]] |

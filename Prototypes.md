@@ -10,8 +10,8 @@ Test one complete defense scenario: navigate to intercept enemies, fight through
 
 ## Accepted Scope
 
-- One player, one small authored board, one defended objective, and enemy entry points. The preliminary board vision is a single horizontal or vertical lane with a dense grid; width and movement rules remain open in [[Battlefield & Construction]].
-- Predictable enemy advancement and contact-triggered, one-opponent encounter combat.
+- One player, one small authored board, one defended objective, and enemy entry points. The board is one broad gridded corridor with lateral, four-directional movement; orientation and dimensions remain open in [[Battlefield & Construction]].
+- Predictable enemy advancement and one-opponent encounter combat triggered when either side attempts to enter the other's occupied tile. Adjacency alone does not trigger combat.
 - Test one complete combat round per board turn. Engaged enemies and status effects must not receive duplicate updates across modes; see [[Combat Timing & Actions]].
 - A meaningful-cost disengagement option preserving enemy health and applicable effects. Cost, exit position, and enemy response remain open.
 - Use-based skill progression reaching at least one development milestone during the scenario.
@@ -34,7 +34,7 @@ This is an implementation plan for later authorization. Design each step and its
 | Step | Deliverable | Dependencies and completion check |
 | --- | --- | --- |
 | 0. Authoring workflow | Select the engine and confirm a practical Android-tablet editing/testing workflow with a connected controller. Define the first content-editing controls. | No implementation until requested. The developer must be able to operate the chosen workflow. |
-| 1. Board and world turns | Lane/grid, player position, movement, wait, and one authoritative world-turn counter. Expose board dimensions and movement settings. | Agree lane meaning and movement costs first. Menus do not advance time; each accepted board action advances the expected amount. |
+| 1. Board and world turns | Lane/grid, player position, movement, wait, and one authoritative world-turn counter. Expose board dimensions and movement settings. | Broad corridor and four-directional one-tile moves are agreed. Resolve blocked/engagement attempts; menus do not advance time and movement/Wait advance one turn. |
 | 2. Enemy approach and objective | Enemy entry/advance rules, fixed spawn schedule, objective damage, health, victory/defeat, restart. Editable enemy and scenario settings. | Uses Step 1. Enemies approach predictably and the scenario can end correctly without full combat. |
 | 3. Encounter combat | Contact/engagement transition, direct ability selection, basic attack, enemy response, health changes, and return to board. Editable basic attacks. | Uses Steps 1–2. An entire combat round advances the world once; the engaged enemy does not also move/attack on the board. |
 | 4. Effects and disengagement | Shared effect state, durations/ticks, and an exit action with a cost and legal destination. Editable effects and exit settings. | Uses Step 3. An enemy can remain wounded/affected after exit; no duplicate ticks or free re-engagement actions. |
