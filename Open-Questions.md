@@ -10,7 +10,7 @@ Only questions for the current game belong here. A proposal or question is not a
 | Board movement | Broad corridor and occupied-tile contact are agreed; define dimensions/orientation, blocked moves, enemy routes, and occupancy conflicts. | [[Battlefield & Construction]] |
 | Shared clock | V1 tests one complete combat round per board turn; define ordering, movement costs, and simultaneous events. | [[Combat Timing & Actions]] |
 | Engagement | Zero-time initiation and retained entry tiles are agreed; Speed-first order and player-favored ties are agreed; resolve changing-Speed timing, action cancellation, enemy responses, and additional arrivals. | [[Combat Overview]] |
-| Disengagement | Player and specific-enemy capability; define cost, success, exit position, re-engagement, queued-action handling, enemy decision conditions, and prototype coverage. | [[Combat Timing & Actions]] |
+| Disengagement | Faster successful escape cancels opponent-dependent actions; valid self-actions still resolve. Define cost/refunds, success, exit position, re-engagement, and fast-enemy decision conditions. | [[Combat Timing & Actions]] |
 | Cross-mode effects | Durations, ticks, stacking, Slow, offscreen kills, and reaction limits. | [[Status Stacking & Control]] |
 | Skill development | Roster, useful practice, awards, milestones, acquisition, and loadout limits. | [[Skills & Proficiencies]] |
 | Field preparation | Construction inclusion, blocked paths, hazards, and displacement. | [[Battlefield & Construction]] |

@@ -25,11 +25,13 @@ V1 tests one combat round per board turn and includes disengagement; detailed se
 
 Higher Speed acts first; ties favor the player. Speed changes order rather than action count. The player sees the expected order before committing. See [[Combat Timing & Actions]] for the full rule.
 
-Specific enemy types can attempt and choose to disengage. This does not grant escape behavior to all enemies or select its costs, success rules, decision conditions, or destination.
+Specific enemy types can attempt and choose to disengage. V1 uses the existing fast objective-focused enemy to test escape and resuming its approach. This does not grant escape behavior to all enemies or select its costs, success rules, decision conditions, or destination.
+
+When a faster actor successfully disengages, cancel the slower actor's pending action if it requires the departed opponent. Valid self-directed actions can still resolve. Cost/refund handling remains open in [[Combat Timing & Actions]].
 
 ## Unresolved Encounter Rules
 
-V1 starts with one opponent per encounter. Define targeting, ability costs, enemy responses, victory rewards, player defeat, and additional arrivals. Action order is confirmed; cancellation and disengagement interactions remain open. Entry positions remain unchanged; exit positions and additional-arrival behavior remain open. Adjacency does not add an enemy to combat by itself.
+V1 starts with one opponent per encounter. Define targeting, ability costs, enemy responses, victory rewards, player defeat, and additional arrivals. Action order and pending-action handling after successful disengagement are confirmed; other cancellation and disengagement details remain open. Entry positions remain unchanged; exit positions and additional-arrival behavior remain open. Adjacency does not add an enemy to combat by itself.
 
 The defended objective should create understandable priorities. Exact spawn information, enemy intention previews, and other UI remain design work.
 
