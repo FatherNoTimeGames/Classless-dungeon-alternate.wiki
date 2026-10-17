@@ -2,11 +2,11 @@
 
 Design reference for an independent, small-scope game exploration derived from Classless Dungeon. The aim is a focused standalone release achievable by a solo developer, rather than a reduced version of the original game.
 
-**Current direction:** Assembling combinations is the primary source of mastery, with occasional consequential interventions during play. Build combinations through component selection under a small capacity limit. Threats allow multiple effective responses; interventions primarily direct the build's existing tools. See [[Design Principles]] for the project brief and decision status.
+**Current direction:** A replayability-focused game using turn-based mechanics and direct ability selection. Use-based skill development and classless combinations are key interests. A roguelite structure is under consideration; exact mechanics and persistence remain open. See [[Design Principles]].
 
 The copied Classless Dungeon pages are source design references, not an adopted feature list. Their confirmed rules and prototype plans describe the original design unless explicitly adopted for this project. Preserve them as reference while this project's design develops independently. Changes belong only in `FatherNoTimeGames/Classless-dungeon-alternate` and its wiki; do not synchronize them back to the original project.
 
-**Concept exploration:** The Ward Engine is a leading candidate, not a selected game. The developer's strongest interest is a few skills improving through use together to create distinctive classless combat synergies, rather than skill-driven attribute growth. The small-scope adaptation remains open.
+**Concept exploration:** Earlier concepts, including The Ward Engine and a pilot/mech adaptation, were set aside when the developer reset exploration. They remain historical references, not selected concepts or active requirements.
 
 ## Reading the Specification
 

@@ -11,7 +11,17 @@
 - Do not depend on additional paid APIs, services, contractors, or expensive assets.
 - Vampire Survivors' early versions, Ball x Pit, and Loop Hero are references for design strengths, not templates or genre commitments.
 
-## Core Experience — Confirmed
+## Current Direction — Confirmed
+
+- **Format:** Turn-based mechanics with direct ability selection.
+- **Priority:** Replayability. A roguelite structure is under consideration, not a finalized run or persistence model.
+- **Design interest:** Skills developing through use and combining into distinctive classless play. Attribute growth is not the central appeal.
+
+The developer reset the earlier concept exploration after scope expanded. The concepts and choices below are preserved as history, not automatic requirements for this direction. Mechs are an interest, not a current requirement. Ability lists, skill interactions, progression timing, encounter structure, permanent unlocks, and the selected game concept remain open. Proposed systemic interactions are still in discussion.
+
+## Earlier Exploration — Historical
+
+### Earlier Experience Choices
 
 - **Primary mastery:** Assembling combinations.
 - **During play:** Occasional consequential interventions.
@@ -22,9 +32,9 @@
 
 These choices establish the intended player experience, not a selected game concept. They do not yet specify automated behavior, intervention types, real-time pacing, run structure, or permanent progression.
 
-## Concept Candidate Status
+### Earlier Concept Candidate Status
 
-**The Ward Engine is a leading candidate, not a selected concept.** Its proposed premise is defending a magical engine assembled from a limited selection of components, with mostly automatic operation and occasional interventions directing those components. This is an exploratory pitch, not an agreed feature list or production plan. Evaluate how use-based skill progression and classless combat could fit before selecting it.
+**Historical status before the reset:** The Ward Engine was a leading candidate, not a selected concept. Its proposed premise is defending a magical engine assembled from a limited selection of components, with mostly automatic operation and occasional interventions directing those components. This is an exploratory pitch, not an agreed feature list or production plan. Evaluate how use-based skill progression and classless combat could fit before selecting it.
 
 ## Open Design Work
 
