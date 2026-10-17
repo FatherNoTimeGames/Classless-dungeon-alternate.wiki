@@ -15,12 +15,16 @@
 
 - **Primary mastery:** Assembling combinations.
 - **During play:** Occasional consequential interventions.
+- **Key appeal to preserve in concept exploration:** Skills improving through use and shaping classless combat, in the Skyrim/RuneScape tradition, is the developer's strongest stated interest in Classless Dungeon. The standalone adaptation, progression ownership, persistence, and exact mechanics remain open.
 - **Combination structure:** Select components under a small capacity limit. Spatial placement and connection are not the initial basis for combination building; component types and the capacity model remain open.
-
 - **Threat responses:** Threats generally permit several effective responses with different strengths and costs, rather than requiring a particular counter.
 - **Interventions:** Primarily direct tools already operating in the build, such as their target, timing, or resource commitment. This is a relationship between build and control, not a commitment to any specific example mechanic.
 
 These choices establish the intended player experience, not a selected game concept. They do not yet specify automated behavior, intervention types, real-time pacing, run structure, or permanent progression.
+
+## Concept Candidate Status
+
+**The Ward Engine is a leading candidate, not a selected concept.** Its proposed premise is defending a magical engine assembled from a limited selection of components, with mostly automatic operation and occasional interventions directing those components. This is an exploratory pitch, not an agreed feature list or production plan. Evaluate how use-based skill progression and classless combat could fit before selecting it.
 
 ## Open Design Work
 
