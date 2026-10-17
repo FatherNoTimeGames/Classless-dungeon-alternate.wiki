@@ -16,7 +16,7 @@ Gameplay and UI are controller-first, with Steam Deck as the primary play device
 
 - [[Design Principles]] — project goals, boundaries, and scope.
 - [[Combat Overview]] — board movement, interception, and encounter combat.
-- [[Combat Timing & Actions]] — proposed shared clock and disengagement questions.
+- [[Combat Timing & Actions]] — confirmed engagement/initiative rules, V1 clock baseline, and disengagement details.
 - [[Skills & Proficiencies]] — use-based development and systemic synergy.
 - [[Status Stacking & Control]] — effects that must work across both modes.
 - [[Battlefield & Construction]] — proposed field preparation, hazards, and displacement.
@@ -26,4 +26,4 @@ Gameplay and UI are controller-first, with Steam Deck as the primary play device
 - [[Open Questions]] — decisions needed before rules are complete.
 - [[Documentation Workflow]] — status labels, preservation, commits, and audits.
 
-Classless Dungeon supplied the starting design reference. This wiki now describes only this game; its original rules and prototype plans are not requirements. Earlier material remains recoverable in Git history. No title, theme, art direction, engine, detailed content roster, or numeric balance has been selected.
+Classless Dungeon supplied the starting design reference. This wiki now describes only this game; its original rules and prototype plans are not requirements. Earlier material remains recoverable in Git history. Title, theme, art direction, engine, detailed ability roster, and final numerical balance remain open. Selected V1 baselines and content targets are identified in their owning pages.

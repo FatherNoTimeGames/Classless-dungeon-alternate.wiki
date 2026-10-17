@@ -7,10 +7,10 @@ Only questions for the current game belong here. A proposal or question is not a
 | Topic | Decision needed | Owning page |
 | --- | --- | --- |
 | Objective | What is protected, how enemies damage it, and what ends the defense. | [[Combat Overview]] |
-| Board movement | Broad corridor and occupied-tile contact are agreed; define dimensions/orientation, blocked moves, enemy routes, and occupancy conflicts. | [[Battlefield & Construction]] |
+| Board movement | Broad corridor and occupied-tile contact are agreed; define dimensions/orientation, blocked moves, enemy routes, occupancy conflicts, and obstruction availability/persistence. Four approach-direction variants are exploratory. | [[Battlefield & Construction]] |
 | Shared clock | V1 tests one complete combat round per board turn; define ordering, movement costs, and simultaneous events. | [[Combat Timing & Actions]] |
 | Engagement | Zero-time initiation and retained entry tiles are agreed; Speed-first order and player-favored ties are agreed; resolve changing-Speed timing, action cancellation, enemy responses, and additional arrivals. | [[Combat Overview]] |
-| Disengagement | Faster successful escape cancels opponent-dependent actions; valid self-actions still resolve. Normal exits and enemy preferences are agreed, with a player-hop exception and five-turn cooldown baseline. Define success, resource costs/refunds, cooldown start/ticks, sideways ties, hop landing, re-engagement, and fast-enemy decision conditions. | [[Combat Timing & Actions]] |
+| Disengagement | Faster successful escape cancels opponent-dependent actions; valid self-actions still resolve. Normal exits and enemy preferences are agreed, with a player-hop exception and five-turn cooldown baseline. Hop landing is one tile beyond on empty, traversable, in-bounds space. Define success, costs/refunds, cooldown boundaries, sideways ties, intent commitment, escape availability, re-engagement, and fast-enemy decisions. Compare first-exchange escape allowed versus locked. | [[Combat Timing & Actions]] |
 | Cross-mode effects | Durations, ticks, stacking, Slow, offscreen kills, and reaction limits. | [[Status Stacking & Control]] |
 | Skill development | Roster, useful practice, awards, milestones, acquisition, and loadout limits. | [[Skills & Proficiencies]] |
 | Field preparation | Construction inclusion, blocked paths, hazards, and displacement. | [[Battlefield & Construction]] |

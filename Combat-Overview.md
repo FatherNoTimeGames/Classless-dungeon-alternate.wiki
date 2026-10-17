@@ -13,7 +13,7 @@ The defense premise is protecting one place, not building attacking towers. The 
 
 ## Preferred Presentation
 
-Show combat buttons or a panel while keeping the board visible, rather than repeatedly switching to a separate battle screen. This preserves awareness of other threats. Exact interface layout is open; action order is independent of the presentation.
+Show combat buttons or a panel while keeping the board visible, rather than repeatedly switching to a separate battle screen. This preserves awareness of other threats. Exact interface layout is open; action order is independent of the presentation. An enemy planning disengagement must give an unmistakable warning before the player commits, including the action-order/cancellation consequence. Intent commitment and change rules remain open.
 
 ## Proposed Decision Loop
 
@@ -31,8 +31,8 @@ When a faster actor successfully disengages, cancel the slower actor's pending a
 
 ## Unresolved Encounter Rules
 
-V1 starts with one opponent per encounter. Define targeting, ability costs, enemy responses, victory rewards, player defeat, and additional arrivals. Action order and pending-action handling after successful disengagement are confirmed; other cancellation and disengagement details remain open. Entry positions remain unchanged; ordinary escape exits are adjacent and unoccupied. Exceptional hop landing rules and additional-arrival behavior remain open. Adjacency does not add an enemy to combat by itself.
+V1 starts with one opponent per encounter. Define targeting, ability costs, enemy responses, victory rewards, player defeat, and additional arrivals. Action order and pending-action handling after successful disengagement are confirmed; other cancellation and disengagement details remain open. Entry positions remain unchanged; ordinary escape exits are adjacent and unoccupied. Fallback hops land one tile beyond the player only on an empty, traversable, in-bounds tile; handling layouts/occupancy without any valid escape and additional-arrival behavior remain open. Adjacency does not add an enemy to combat by itself.
 
-The defended objective should create understandable priorities. Exact spawn information, enemy intention previews, and other UI remain design work.
+The defended objective should create understandable priorities. Exact spawn information, previews beyond the required disengagement warning, and detailed UI layout remain design work.
 
 See [[Skills & Proficiencies]], [[Status Stacking & Control]], and [[Battlefield & Construction]].

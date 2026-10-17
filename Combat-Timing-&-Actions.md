@@ -58,19 +58,21 @@ These rules do not yet decide escape success/failure, additional resource costs,
 
 ### Enemy Exit Preference — Confirmed
 
-This preference applies to disengagement relocation, not ordinary approach movement. For a left-to-right approach toward the objective:
+Use directions relative to the objective, independent of horizontal or vertical presentation:
 
-1. Prefer an available up/down exit (sideways relative to the approach).
-2. If neither is available, prefer an available right exit toward the objective.
-3. Otherwise use an available left exit toward spawn.
+1. Prefer an available sideways exit, perpendicular to the approach toward the objective.
+2. If neither sideways exit is available, prefer a forward exit toward the objective.
+3. Otherwise use a backward exit toward spawn.
 
-Rotate those relationships for a vertical layout. Tie-breaking between two sideways exits remains open. Evaluate available exits before considering the hop exception.
+Tie-breaking between two sideways exits remains open. Evaluate available exits before considering the hop exception. These priorities apply to disengagement, not ordinary approach movement.
 
 ### V1 Player-Hop Exception — Confirmed Direction
 
 Enemies do not hop over the player by default. If there is no other exit and the player occupies the only escape route, the enemy can hop over the player. This is an exception to the usual adjacent-tile exit, not general jumping over obstacles or other enemies.
 
-Exact landing distance, landing validity, and behavior if the space beyond the player is blocked or out of bounds still need authoring. The exception does not permit occupying the player's tile.
+The hop lands exactly one tile beyond the player in the jump direction. That landing tile must be empty, traversable, and within the board; otherwise the hop is unavailable. The exception never permits occupying the player's tile.
+
+An escape-capable enemy being left without an ordinary exit or valid fallback hop must be an extremely rare edge case; aim to eliminate it through field/occupancy design. This is a design requirement, not a proven guarantee. See [[Battlefield & Construction]] for obstruction and persistence work.
 
 ## Pending Actions After Successful Disengagement — Confirmed
 
@@ -80,6 +82,16 @@ If the faster combatant successfully disengages before the slower combatant acts
 - Allow a self-directed action, such as protection or healing, to resolve if it remains valid under normal action rules.
 
 This applies whether the player or enemy disengages. It does not grant automatic escape success, change Speed order, or bypass other action restrictions. The exchange still advances the world turn under the shared-clock baseline. Costs/refunds for canceled actions remain unspecified.
+
+## Enemy Disengagement Intent — Confirmed Requirement
+
+Make an enemy's planned disengagement unmistakable before the player commits an ability. Communicate its place in Speed order and the consequence that a successful faster escape cancels opponent-dependent actions while valid self-directed actions still resolve. This is a specific readability requirement, not a commitment to preview every enemy ability.
+
+Intent commitment timing, destination preview, and what can cause the plan to change remain to be specified. An escape-intent warning must not imply guaranteed success while success/legality rules remain open.
+
+## First-Exchange Escape — Comparison Test
+
+Test both allowing enemy disengagement on the first exchange of an encounter and locking it until after that exchange. Neither policy is selected. Compare clear counterplay, wasted player actions, escape frequency, objective pressure, and repeated re-engagement. Define whether the lock resets per encounter and how it interacts with the five-turn cooldown before drawing conclusions.
 
 ## Validation
 

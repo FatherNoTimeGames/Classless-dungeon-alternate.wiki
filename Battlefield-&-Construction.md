@@ -8,7 +8,7 @@ The board supports movement, interception, and defense of one place. There are n
 
 ## V1 Board and Movement
 
-The board is one broad gridded corridor with lateral movement, not a one-tile-wide track or separately partitioned lanes. Ball x Pit and Plants vs Zombies are layout references; their combat, pacing, physics, and towers are not adopted. Horizontal versus vertical presentation and exact dimensions remain open.
+The board is one broad gridded corridor with lateral movement, not a one-tile-wide track or separately partitioned lanes. Ball x Pit and Plants vs Zombies are layout references; their combat, pacing, physics, and towers are not adopted. Horizontal versus vertical presentation and exact dimensions remain open. Keep movement and exit rules orientation-independent. Four possible approach-direction stage variants could later imply that the objective is surrounded; this is an exploratory presentation/content idea, not four simultaneous lanes or an increase to V1's one-board scope.
 
 V1 uses one authored board and predictable approach paths. The accepted starting movement model is four-directional movement, one adjacent tile per movement action, and a Wait action. Ordinary movement or waiting advances one world turn; initiation is a zero-time exception, not completed movement. Enemy movement rates may differ.
 
@@ -24,9 +24,17 @@ Both combatants retain their tiles at entry. Initiation costs no normal board ac
 
 ## Disengagement Movement
 
-Successful disengagement normally moves the escaping actor to an unoccupied up/down/left/right tile as its action, with no extra ordinary board move in that exchange. Enemy exits prefer sideways, then toward the objective, then toward spawn. Only when no other exit exists and the player blocks the sole route may a V1 enemy hop over the player; landing details remain open. [[Combat Timing & Actions]] owns the complete rules and five-world-turn cooldown baseline.
+Successful disengagement normally moves the escaping actor to an unoccupied up/down/left/right tile as its action, with no extra ordinary board move in that exchange. Enemy exits prefer sideways, then toward the objective, then toward spawn. Only when no other exit exists and the player blocks the sole route may a V1 enemy hop over the player, landing one tile beyond on an empty, traversable, in-bounds tile. [[Combat Timing & Actions]] owns the complete rules and five-world-turn cooldown baseline.
 
 These exit preferences do not replace the enemy's ordinary advance toward the objective.
+
+## Escape Availability and Obstruction Persistence
+
+An enemy having neither an ordinary escape tile nor a valid fallback hop should be extremely rare; design toward making it impossible. Never resolve this by landing on occupied, impassable, or out-of-bounds tiles.
+
+Static board layout alone cannot establish availability under all enemy/player occupancy. Consider borders, chokepoints, unit crowding, spawn placement, and the availability/lifetime of blocking terrain or future constructions together. Decide which obstructions persist across turns, encounters, or stages; do not assume permanent blocking. Define and validate an availability rule before claiming an escape guarantee. No reservation, placement restriction, obstruction lifetime, or blocking fallback has yet been selected.
+
+V1 defers player construction, so first evaluate authored terrain and unit occupancy. Any later construction system must be checked against the same escape requirement; persistent obstructions must not silently defeat it.
 
 ## Proposals Under Exploration
 

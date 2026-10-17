@@ -19,6 +19,6 @@ Harvesting and base meta-upgrades are deferred from V1 under [[Prototypes]]. In 
 
 ## Combat Resources
 
-Health, action budgets, protection, and ability costs still need definition. Earlier references to Stamina, Mana, shields, stored energy, or protection consumption are examples, not a confirmed resource roster.
+Player/objective health and one action per combatant per exchange are in V1 scope. Numerical health values, ability resource types/costs, and protection behavior still need definition. Earlier references to Stamina, Mana, shields, stored energy, or protection consumption are examples, not a confirmed resource roster.
 
 See [[Battlefield & Construction]] and [[Run Structure & Progression]].
