@@ -10,7 +10,7 @@ A complete combat round advances the board by one world turn. V1 player movement
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
-After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. The confirmed cadence below places board movement before combat, established DoT ticks at turn start, and combat-applied DoT's first tick at turn end. Objective attacks, cooldown ticks, and duration expiration still need placement.
+After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. The confirmed cadence below places board movement before combat, established DoT ticks at turn start, and combat-applied DoT's first tick at turn end. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Cooldown ticks and duration expiration still need placement.
 
 ## Shared Turn Cadence — Confirmed
 
@@ -19,12 +19,12 @@ The same turn cadence applies regardless of who initiates combat:
 1. At the beginning of the world turn, resolve scheduled damage-over-time ticks and remove enemies they kill before movement or objective attacks.
 2. Resolve board movement using the agreed player/enemy priority and occupancy rules. Present movement together; finish the movement phase before resolving combat. An attempted opposing occupied-tile entry establishes an encounter and retains both actors' current tiles.
 3. If an encounter is active, the player chooses an ability and the combatants resolve one exchange in Speed order. A newly initiated encounter gets its first exchange this turn, including when the player already moved before an enemy initiated. Do not postpone it because of the initiating enemy's position in movement order.
-4. At turn end, resolve the first tick of DoT applied in that turn's combat. Spawn new enemies at turn end; they become visible but do not move until the following turn.
+4. At turn end, resolve the first tick of DoT applied in that turn's combat, then eligible surviving enemies attack the objective. Spawn new enemies afterward; they become visible but do not move until the following turn. Resolve death immediately and apply the defeat/victory rules in [[Combat Overview]].
 5. Begin the next world turn without replaying movement or the combat exchange.
 
 This replaces any assumption that the player must choose exclusively between approaching and participating in a newly initiated exchange. Player-initiated engagement on the second step also gets its first exchange in that same world turn. It does not grant an opening attack outside the exchange or change Speed order.
 
-Units already in combat do not take ordinary board movement. Initial approach movement before an encounter is established is allowed; do not repeat it after the exchange. Multiple encounter attempts in one movement phase, placement of objective attacks, cooldown ticks, expiration, and order between turn-end first ticks and spawning remain open. The turn is not fully specified until those details are resolved.
+Units already in combat do not take ordinary board movement. Initial approach movement before an encounter is established is allowed; do not repeat it after the exchange. Multiple encounter attempts in one movement phase, objective-attack eligibility/frequency, cooldown ticks, expiration, and terminal-event edge cases remain open. The turn is not fully specified until those details are resolved.
 
 ## Direct Damage and Death — Confirmed
 

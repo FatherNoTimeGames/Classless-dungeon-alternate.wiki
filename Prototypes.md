@@ -22,7 +22,8 @@ Test one complete defense scenario: navigate to intercept enemies, fight through
 - Use-based skill progression reaching at least one development milestone during the scenario.
 - Systemic interactions shared across skills; at least one interaction must accept effects supplied by more than one skill.
 - A small effect set operating consistently across board and encounter combat; exact effects and values remain to be authored.
-- Player/objective health, finite enemies, victory, defeat, and immediate restart.
+- Player/objective health and finite enemies. The orphanage occupies the destination edge with shared health. Test persistent adjacent attackers; a fast enemy can attack if its first step brings it adjacent. Use equal per-hit objective damage across prototype roles; numerical values and remaining arrival/attack-frequency cases are open.
+- Objective attacks resolve after combat and newly combat-applied DoT's first tick, before spawning. Win after the finite spawn sequence is exhausted and all living enemies are gone; lose immediately at zero player or objective health, with defeat taking precedence over coincident victory. Restart resets the scenario and prototype progression. [[Combat Overview]] owns these rules.
 - Controller operation for movement, targeting, menus, progression choices, and restart; readable health, statuses, skill progress, and board-time changes. The preferred encounter UI exposes combat buttons while leaving the board visible.
 - Editor controls for configuring supported content and interactions without routine gameplay-code edits.
 

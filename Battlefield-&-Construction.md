@@ -92,6 +92,10 @@ Ordinary two-tile movement resolves as two consecutive orthogonal one-tile steps
 
 Fast enemies prefer a diagonal destination around a slower blocker before considering a hop. Reach that destination through two legal orthogonal steps, costing two movement tiles and requiring a clear intermediate tile. Check occupancy at each step. An empty diagonal destination alone is insufficient if neither intermediate path is legal; this does not grant a direct diagonal step or corner-cutting.
 
+## Objective Edge and Persistent Attackers
+
+The orphanage spans the destination edge with one shared health pool. Enemies occupy the adjacent playable line to attack it, remaining on the board rather than crossing out of bounds and disappearing. A fast enemy can attack that turn if its first step brings it adjacent. Arrival timing for other movement cases remains open. [[Combat Overview]] owns objective eligibility, testing baselines, and V1 outcomes; [[Combat Timing & Actions]] places attacks after combat and newly applied DoT's first tick.
+
 ## Terrain Obstructions — Provisional Default
 
 Default to no authored terrain obstructions on the relatively small battlefield. Keep the playable grid free of placed terrain that blocks movement; this baseline is subject to change, not a permanent exclusion of terrain design.

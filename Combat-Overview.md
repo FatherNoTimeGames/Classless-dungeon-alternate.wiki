@@ -9,7 +9,31 @@ There are two interaction states sharing the same board:
 - **Board movement:** The player travels around the board to choose and reach approaching threats. Enemies are trying to reach and attack the protected place.
 - **Encounter combat:** Attempting to enter an enemy-occupied tile, or an enemy attempting to enter the player's tile, begins Final Fantasy-like turn-based combat. Adjacency alone never starts an encounter. The player selects abilities directly. Initiation costs no board action or world turn; both combatants retain their tiles.
 
-The defense premise is protecting one place, not building attacking towers. The objective's identity, durability, damage rules, and loss condition remain open.
+The defense premise is protecting the orphanage, not building attacking towers. It spans the destination edge and has one shared health pool; the objective rules and V1 outcomes are below.
+
+## Objective Defense — Confirmed Direction and Testing Baseline
+
+- The orphanage spans the corridor's destination edge, with one shared health pool. All positions along that edge threaten the same objective; there are no separately modeled doors or rooms to defend.
+- Test persistent attackers in V1. Enemies stop on playable tiles orthogonally adjacent to the orphanage and remain on the battlefield, attacking repeatedly until killed. They do not deal damage and disappear as a breach mechanic.
+- Objective attacks originate from the adjacent playable line, not from entering the orphanage or leaving the board.
+- A fast enemy whose first step brings it adjacent can use its remaining opportunity to attack that turn. Arrival-step and readiness rules for other cases remain open below.
+- Resolve objective attacks after combat and the first ticks of newly combat-applied DoT, before end-of-turn spawning. Enemies killed earlier in the turn cannot attack.
+- All five proposed prototype roles use the same per-hit objective damage as a testing baseline. Different movement and behavior supply the initial threat differences. Numerical damage and objective health remain unselected, editable test values.
+
+Persistent attacking is an explicitly selected experiment, not validated final balance. Adjacent enemies remain normal occupants and can be intercepted under the encounter rules.
+
+### Remaining Objective Rules
+
+- Does an ordinary enemy arriving adjacent attack immediately or on its next turn? What if a fast enemy only reaches adjacency on its second step?
+- How often do slow enemies attack once stationed at the objective, and do movement-preventing effects also prevent objective attacks?
+- How does objective attacking interact with an active player encounter, disengagement, and any remaining movement allowance? Do not silently grant a combatant an extra attack against the orphanage.
+- Objective-attack ordering among several eligible enemies, exact values, and defeat presentation.
+
+## V1 Victory, Defeat, and Restart — Confirmed
+
+Win when the finite spawn sequence is exhausted and no living enemies remain on the board. Persistent objective attackers count as remaining enemies; arriving at the orphanage does not remove them.
+
+Lose immediately when player health or objective health reaches zero. Defeat takes precedence if a final-enemy event would otherwise also satisfy victory. Restart resets the scenario and prototype progression. These outcomes do not decide final-game persistence or what failure means in the fiction.
 
 ## Preferred Presentation
 
@@ -31,7 +55,7 @@ When a faster actor successfully disengages, cancel the slower actor's pending a
 
 ## Unresolved Encounter Rules
 
-V1 starts with one opponent per encounter. Define targeting, ability costs, enemy responses, victory rewards, player defeat, and additional arrivals. Action order and pending-action handling after successful disengagement are confirmed; other cancellation and disengagement details remain open. Entry positions remain unchanged; ordinary escape exits are adjacent and unoccupied. A Disengager without a legal ordinary exit continues fighting; it cannot use an emergency hop to escape combat. Remaining exit timing and additional-arrival behavior are open. Adjacency does not add an enemy to combat by itself.
+V1 starts with one opponent per encounter. Define targeting, ability costs, enemy responses, victory rewards and additional arrivals. Action order and pending-action handling after successful disengagement are confirmed; other cancellation and disengagement details remain open. Entry positions remain unchanged; ordinary escape exits are adjacent and unoccupied. A Disengager without a legal ordinary exit continues fighting; it cannot use an emergency hop to escape combat. Remaining exit timing and additional-arrival behavior are open. Adjacency does not add an enemy to combat by itself.
 
 The defended objective should create understandable priorities. Exact spawn information, previews beyond the required disengagement warning, and detailed UI layout remain design work.
 
