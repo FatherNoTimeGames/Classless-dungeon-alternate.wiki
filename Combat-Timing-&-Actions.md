@@ -10,21 +10,23 @@ A complete combat round advances the board by one world turn. V1 player movement
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
-After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. The confirmed cadence below places board movement before combat, established DoT ticks at turn start, and combat-applied DoT's first tick at turn end. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Escape cooldown readiness is defined by turn number below; other cooldown conventions and effects beyond the defined DoT/Snare expiration rules remain open.
+After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. Player-initiated and ongoing exchanges resolve before other enemies move. Enemy-initiated first exchanges follow that turn's enemy movement. Established DoT ticks at turn start, with combat-applied DoT's first tick currently specified at turn end. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Escape cooldown readiness is defined by turn number below; other cooldown conventions and effects beyond the defined DoT/Snare expiration rules remain open.
 
 ## Shared Turn Cadence — Confirmed
 
-The same turn cadence applies regardless of who initiates combat:
+Both initiators get a first exchange in the same world turn; this does not require enemy movement to precede every exchange.
 
-1. At the beginning of the world turn, resolve scheduled damage-over-time ticks and remove enemies they kill before movement or objective attacks.
-2. Resolve board movement using the agreed player/enemy priority and occupancy rules. Present movement together; finish the movement phase before resolving combat. An attempted opposing occupied-tile entry establishes an encounter and retains both actors' current tiles.
-3. If an encounter is active, the player chooses an ability and the combatants resolve one exchange in Speed order. A newly initiated encounter gets its first exchange this turn, including when the player already moved before an enemy initiated. Do not postpone it because of the initiating enemy's position in movement order.
-4. At turn end, resolve the first tick of DoT applied in that turn's combat, then eligible surviving enemies attack the objective at most once each. Arrival requires an unspent movement opportunity; enemies engaged with the player at any point that turn, including disengagement turns, cannot also attack the orphanage. Spawn new enemies afterward; they become visible but do not move until the following turn. Resolve death immediately and apply the defeat/victory rules in [[Combat Overview]].
-5. Begin the next world turn without replaying movement or the combat exchange.
+- **Player-initiated or ongoing combat:** Resolve beginning-of-turn DoT, then any player approach/initiation, ability selection, and the combat exchange in Speed order. Other enemies then take their board movement. The engaged enemy does not gain an ordinary movement action afterward, including if the encounter ends through disengagement.
+- **Enemy-initiated combat:** After beginning-of-turn DoT and player movement/Wait, resolve enemy movement. An attempted occupied-tile entry establishes the encounter and retains both actors' current tiles. Finish that enemy movement phase, then resolve the first exchange in the same world turn, even though the player already moved. Do not replay movement or postpone the exchange to the next turn.
+- **No encounter:** Resolve the player action, then enemy movement, then the turn-end work.
 
-This replaces any assumption that the player must choose exclusively between approaching and participating in a newly initiated exchange. Player-initiated engagement on the second step also gets its first exchange in that same world turn. It does not grant an opening attack outside the exchange or change Speed order.
+At turn end, the currently recorded order is new combat-applied DoT's first tick, eligible objective attacks, then spawning. Established instances tick only at later turn beginnings. Newly spawned enemies are visible but do not move until the following turn. Apply immediate deaths and the victory/defeat rules in [[Combat Overview]].
 
-Units already in combat do not take ordinary board movement. Initial approach movement before an encounter is established is allowed; do not repeat it after the exchange. Multiple encounter attempts in one movement phase, control-effect restrictions on objective attacks, other cooldown conventions, other effects' expiration, and terminal-event edge cases remain open. The turn is not fully specified until those details are resolved.
+An arriving enemy needs an unspent movement opportunity to attack the objective. Enemies engaged with the player at any point in the turn, including disengagement turns, cannot also attack it. Existing engaged actors do not take ordinary board movement; initial approach before a new encounter is allowed. Player second-step initiation retains the player on the intermediate tile and resolves before other enemies move.
+
+The earlier blanket statement that all board movement finishes before combat was introduced in `92f718b` by applying the enemy-initiated description to both cases. The developer clarified that player-initiated combat resolves before enemy movement; that blanket statement is superseded.
+
+Multiple encounter attempts or re-engagement during subsequent enemy movement, other cooldown conventions, control restrictions, and terminal-event edge cases remain open. The recent Bleed counter example also places the new instance's first tick immediately after combat and before enemy movement; whether that changes the previously recorded world-turn-end first tick requires clarification. Do not silently move that tick while correcting encounter order.
 
 ## Direct Damage and Death — Confirmed
 
@@ -47,7 +49,7 @@ These requirements preserve the shared clock; remaining phase details are identi
 - Combat controls become available, the player chooses an ability, and the ensuing exchange advances the world turn.
 - Other actors use the same world-turn clock. Initiation must not create a separate movement/update step for other enemies.
 
-If an enemy initiates during board advancement, finish the movement phase and resolve the first exchange in that same world turn, even if the player already moved. Preserve resolved movement and do not advance an extra turn. The player can also take a legal first step, then initiate on the second step while remaining on the intermediate tile. Both cases use the shared cadence above.
+If an enemy initiates during board advancement, finish the movement phase and resolve the first exchange in that same world turn, even if the player already moved. Preserve resolved movement and do not advance an extra turn. The player can also take a legal first step, then initiate on the second step while remaining on the intermediate tile. Player-initiated and ongoing exchanges resolve before other enemies move; enemy-initiated first exchanges follow movement as described above.
 
 ## Action Order — Confirmed
 
@@ -96,7 +98,7 @@ Aim to make fully blocked exits extremely rare through field and occupancy desig
 
 Recheck the committed destination when the ability resolves. If it has become illegal, the actor stays in place, spends its combat action, and receives no escape cooldown. Do not silently choose another exit. Resource costs/refunds for this failed escape remain open until combat resources are defined.
 
-Under current rules, board movement finishes before escape intent is committed, so an exit ordinarily stays legal throughout the exchange. Revalidation is a safeguard for later effects such as displacement or other changes to occupancy/legality; it does not authorize adding those effects to V1.
+No ordinary board movement occurs between committing escape intent and resolving the exchange, so an exit ordinarily stays legal during it. Later board movement occurs after a player-initiated or ongoing exchange. Revalidation is a safeguard for later effects such as displacement or other changes to occupancy/legality; it does not authorize adding those effects to V1.
 
 ## Pending Actions After Successful Disengagement — Confirmed
 
@@ -111,7 +113,7 @@ This applies whether the player or enemy disengages. A canceled opponent-depende
 
 Make an enemy's planned disengagement unmistakable before the player commits an ability. Communicate its place in Speed order and the consequence that a successful faster escape cancels opponent-dependent actions while valid self-directed actions still resolve. This is a specific readability requirement, not a commitment to preview every enemy ability.
 
-Choose and commit the enemy's escape intent and destination after board movement and before the player selects an ability. Keep that choice for the exchange. Show the destination, action order, and whether a successful escape will cancel the player's opponent-targeted action. Revalidation can cause the committed escape to fail; it does not trigger hidden replanning.
+Choose and commit the enemy's escape intent and destination before the player selects an ability for that exchange. This does not require other enemies to move first. Keep that choice for the exchange. Show the destination, action order, and whether a successful escape will cancel the player's opponent-targeted action. Revalidation can cause the committed escape to fail; it does not trigger hidden replanning.
 
 ## First-Exchange Escape — Comparison Test
 

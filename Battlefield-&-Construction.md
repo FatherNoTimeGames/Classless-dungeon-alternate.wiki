@@ -33,7 +33,7 @@ Each enemy checks the board after earlier movement has resolved. If an earlier e
 
 ### Movement Group Order — Confirmed
 
-Resolve board movement in this order: player, fast enemies, regular enemies and Disengagers in one group, slow enemies, then dedicated Hoppers. Within each enemy group use oldest-spawned first. Resolve a fast enemy's two consecutive steps before proceeding to the next enemy; do not interleave steps between enemies. Each step checks current occupancy. Finish the board movement phase before resolving that turn's combat exchange, regardless of who initiated; [[Combat Timing & Actions]] owns the shared cadence.
+Resolve board movement in this order: player, fast enemies, regular enemies and Disengagers in one group, slow enemies, then dedicated Hoppers. Within each enemy group use oldest-spawned first. Resolve a fast enemy's two consecutive steps before proceeding to the next enemy; do not interleave steps between enemies. Each step checks current occupancy. Player-initiated and ongoing combat resolves before other enemies move. An enemy-initiated first exchange follows that turn's enemy movement; [[Combat Timing & Actions]] owns the cadence.
 
 ### Ordinary Routing — Confirmed Direction
 
@@ -49,7 +49,7 @@ This breaks routing ties between directions, not movement-order ties between ene
 
 The player may choose a different orthogonal direction for each of the two steps before world-turn resolution. The first step must be legal. If it leaves the player orthogonally adjacent to an enemy, the second step may attempt entry into that enemy's tile to initiate combat. Adjacency alone still does not initiate an encounter.
 
-The attempted occupied-tile entry does not complete: the player remains on the first-step tile and the enemy retains its tile. Initiation itself advances no time and grants no free attack. The first exchange resolves in the same world turn after board movement finishes, using [[Combat Timing & Actions]] without duplicate world updates. First-step engagement remains possible under the existing occupied-tile rule.
+The attempted occupied-tile entry does not complete: the player remains on the first-step tile and the enemy retains its tile. Initiation itself advances no time and grants no free attack. A player-initiated first exchange resolves in the same world turn before other enemies move, using [[Combat Timing & Actions]] without duplicate world updates. First-step engagement remains possible under the existing occupied-tile rule.
 
 A future dash granted through a tutorial orphanage or player upgrade is an exploratory idea, not a selected ability, acquisition system, or V1 requirement.
 
@@ -114,7 +114,7 @@ Board boundaries and remaining movement-conflict cases still need explicit rules
 - An enemy moving into an empty tile adjacent to the player does not begin an encounter.
 - Adjacency alone does not start combat. The trigger is the attempted occupied-tile entry, not successful shared occupancy.
 
-Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time. Speed determines action order; board movement finishes before that turn's exchange under [[Combat Timing & Actions]]. Enemy routing around the player, remaining competing-move cases, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
+Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time. Speed determines action order; player-initiated/ongoing exchanges precede other enemy movement, while enemy-initiated first exchanges follow movement under [[Combat Timing & Actions]]. Enemy routing around the player, remaining competing-move cases, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
 
 ## Disengagement Movement
 
