@@ -25,6 +25,14 @@ The specified board-movement profiles are:
 
 These describe board traversal, not the combat Speed value used for action order. Enemy-type assignments, movement phase/progress, and blocked-turn accounting remain open. The player retains the one-tile-per-movement-action baseline.
 
+### Equal-Priority Movement Resolution — Confirmed
+
+Within the same movement-priority group, resolve enemies in spawn order, oldest first. Newly spawned enemies follow existing enemies in that group. This is a board-movement tie-breaker, not combat Speed or a closest-to-objective rule; it does not change priority between groups.
+
+Each enemy checks the board after earlier movement has resolved. If an earlier enemy takes its intended tile, the later enemy chooses another legal movement under its movement rules or waits. A tile vacated earlier in the turn is available; do not predict that a later enemy will vacate its tile. Visual movement can still be presented together.
+
+The full ordering between movement-priority groups and remaining shared-clock phases are separate specifications.
+
 ### Ordinary Approach Priority — Confirmed
 
 1. Advance directly toward the objective.
@@ -70,7 +78,7 @@ Fast enemies prefer a diagonal destination around a slower blocker before consid
 
 Default to no authored terrain obstructions on the relatively small battlefield. Keep the playable grid free of placed terrain that blocks movement; this baseline is subject to change, not a permanent exclusion of terrain design.
 
-Board boundaries and movement-conflict resolution still need explicit rules. Units occupy separate tiles and block one another. Nonblocking environmental effects or hazards are not excluded by this decision, but remain optional follow-up scope under [[Prototypes]]. Player construction remains deferred from V1.
+Board boundaries and remaining movement-conflict cases still need explicit rules; equal-priority enemies use the spawn-order rule above. Units occupy separate tiles and block one another. Nonblocking environmental effects or hazards are not excluded by this decision, but remain optional follow-up scope under [[Prototypes]]. Player construction remains deferred from V1.
 
 ## Encounter Contact — Confirmed
 
@@ -80,7 +88,7 @@ Board boundaries and movement-conflict resolution still need explicit rules. Uni
 - An enemy moving into an empty tile adjacent to the player does not begin an encounter.
 - Adjacency alone does not start combat. The trigger is the attempted occupied-tile entry, not successful shared occupancy.
 
-Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time. Speed determines action order; detailed world-turn sequencing remains open in [[Combat Timing & Actions]]. Enemy routing around the player, resolution of competing moves, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
+Both combatants retain their tiles at entry. Initiation costs no normal board action or world turn and grants no opening advantage. The first combat exchange advances time. Speed determines action order; detailed world-turn sequencing remains open in [[Combat Timing & Actions]]. Enemy routing around the player, remaining competing-move cases, and additional arrivals during an existing encounter also need rules. These open cases must not silently weaken the occupied-tile trigger.
 
 ## Disengagement Movement
 
@@ -104,7 +112,7 @@ Barricades and persistent hazardous ground are examples, not a committed constru
 
 ## Open Rules
 
-- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, competing moves, and overtaking-hop details.
+- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, priority between groups, remaining competing-move cases, and overtaking-hop details.
 - If terrain obstructions are reconsidered later, their layouts, generation/authoring method, and escape-availability constraints.
 - Construction costs, placement limits, action cost, durability, removal, and repairs.
 - Enemy behavior when routes are blocked: attacking obstacles, rerouting, or restricted placement.
