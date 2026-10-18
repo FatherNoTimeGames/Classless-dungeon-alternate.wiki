@@ -3,6 +3,7 @@
 **Game**
 
 - [[Design Principles]]
+- [[Art & Enemy Direction]]
 - [[Combat Overview]]
 - [[Combat Timing & Actions]]
 - [[Skills & Proficiencies]]

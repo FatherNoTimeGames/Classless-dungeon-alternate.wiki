@@ -30,6 +30,8 @@ Prototype progression resets on restart for controlled comparisons. This does no
 
 ### Roster Review
 
+[[Art & Enemy Direction]] records the selected visual concepts for these five cases: Late Arrival (normal), Kneeler (fast), Vigil (slow), Other Brother (disengaging), and Wall Child (hopper). This selects an art lineup without settling the revised mechanical test roster or authorizing polished assets for V1.
+
 The developer is considering five movement/behavior test cases: normal, slow, fast, disengaging, and hop-prioritizing. The earlier three-type target and fast-plus-disengagement pairing are under review; a revised roster and special-hop permissions have not yet been agreed. Keep board movement rate, combat Speed, and special behaviors independently authorable so they can be tested separately before combinations are added.
 
 ## Ordered Implementation Steps

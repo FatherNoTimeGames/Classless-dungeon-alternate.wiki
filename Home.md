@@ -15,6 +15,7 @@ Gameplay and UI are controller-first, with Steam Deck as the primary play device
 ## Read the Design
 
 - [[Design Principles]] — project goals, boundaries, and scope.
+- [[Art & Enemy Direction]] — selected liminal medieval enemy concepts and preliminary story/presentation context.
 - [[Combat Overview]] — board movement, interception, and encounter combat.
 - [[Combat Timing & Actions]] — confirmed engagement/initiative rules, V1 clock baseline, and disengagement details.
 - [[Skills & Proficiencies]] — use-based development and systemic synergy.
@@ -26,4 +27,4 @@ Gameplay and UI are controller-first, with Steam Deck as the primary play device
 - [[Open Questions]] — decisions needed before rules are complete.
 - [[Documentation Workflow]] — status labels, preservation, commits, and audits.
 
-Classless Dungeon supplied the starting design reference. This wiki now describes only this game; its original rules and prototype plans are not requirements. Earlier material remains recoverable in Git history. Title, theme, art direction, engine, detailed ability roster, and final numerical balance remain open. Selected V1 baselines and content targets are identified in their owning pages.
+Classless Dungeon supplied the starting design reference. This wiki now describes only this game; its original rules and prototype plans are not requirements. Earlier material remains recoverable in Git history. The selected enemy-art direction is recorded in [[Art & Enemy Direction]]; the broader story and presentation remain preliminary. Title, engine, detailed ability roster, and final numerical balance remain open. Selected V1 baselines and content targets are identified in their owning pages.

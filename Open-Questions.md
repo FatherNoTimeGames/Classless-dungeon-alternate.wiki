@@ -18,6 +18,7 @@ Only questions for the current game belong here. A proposal or question is not a
 | Economy | Harvesting, time cost, currencies, supply, spending, and retention. | [[Resources]] |
 | Runs and persistence | Run structure, win/loss, skill retention/reset, and base meta-upgrades. | [[Run Structure & Progression]] |
 | Authoring workflow | Editor controls for artist-led system building; Android-tablet authoring/testing with a connected controller, and build delivery. Tooling and mobile release scope need definition and validation. | [[Design Principles]], [[Prototypes]] |
-| Production | Minimum complete game, theme, art requirements, engine, and milestone scope. | [[Design Principles]], [[Prototypes]] |
+| Story and art | Five enemy concepts are selected; define final designs, presentation, the implications of childlike enemies, and the meaning of failure in the preliminary abbey/orphanage premise. Creature origins remain deliberately ambiguous. | [[Art & Enemy Direction]] |
+| Production | Minimum complete game, art requirements, engine, and milestone scope. | [[Design Principles]], [[Prototypes]] |
 
 The developer has requested system-by-system design following the implementation order in [[Prototypes]], starting with board movement and world turns. Implementation itself is not authorized. Walk through the clock, disengagement, and cross-mode status interactions on paper before coding; each changes the value of the others.

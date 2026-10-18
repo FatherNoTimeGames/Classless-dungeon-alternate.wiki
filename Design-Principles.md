@@ -41,6 +41,10 @@ Vampire Survivors' early versions, Ball x Pit, and Loop Hero are references for 
 
 [[Prototypes]] owns the accepted V1 scope and ordered implementation plan. V1 tests a shared clock and includes disengagement and use-based skill development; detailed mechanics remain open. Displacement behavior, resource economies, base meta-upgrades, and final run persistence are not finalized.
 
+## Art Direction
+
+[[Art & Enemy Direction]] owns the selected liminal medieval Christian enemy concepts and preliminary abbey story/presentation context. Visual exploration does not expand V1 beyond its existing scope or authorize asset generation.
+
 ## Project Independence
 
 Changes belong only in `FatherNoTimeGames/Classless-dungeon-alternate` and its wiki. Never push to the original project's repository or wiki, and do not synchronize the projects automatically.
