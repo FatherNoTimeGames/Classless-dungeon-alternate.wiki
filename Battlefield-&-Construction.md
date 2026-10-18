@@ -43,7 +43,7 @@ Ordinary enemies prioritize reaching the objective. They do not deliberately avo
 
 When two legal routes have equal priority, use a fresh 50/50 roll at that movement choice. Check legality and routing priority before rolling. Use the result for that choice; do not reroll the same decision while checking or displaying it. A later equal-choice decision gets a new roll. Enemies do not receive a permanent left/right preference at spawn.
 
-This breaks routing ties between directions, not movement-order ties between enemies; those still use oldest-spawned first. Combat disengagement exit ties remain a separate open rule.
+This breaks routing ties between directions, not movement-order ties between enemies; those still use oldest-spawned first. Combat disengagement uses the same roll-at-choice model for equally preferred legal exits, then commits the destination for the exchange; see [[Combat Timing & Actions]].
 
 ### Player Step Selection and Engagement — Confirmed
 
@@ -114,7 +114,7 @@ Both combatants retain their tiles at entry. Initiation costs no normal board ac
 
 ## Disengagement Movement
 
-Successful disengagement normally moves the escaping actor to an unoccupied up/down/left/right tile as its action, with no extra ordinary board move in that exchange. Enemy exits prefer sideways, then toward the objective, then toward spawn. The Disengager checks for an available ordinary exit before selecting escape. If no valid exit exists, it continues the encounter and checks again on later exchanges; it does not use an emergency combat-escape hop. [[Combat Timing & Actions]] owns the complete rules and five-world-turn cooldown baseline.
+Successful disengagement normally moves the escaping actor to an unoccupied up/down/left/right tile as its action, with no extra ordinary board move in that exchange. Enemy exits prefer sideways, then toward the objective, then toward spawn. The Disengager checks for an available ordinary exit before selecting escape. If no valid exit exists, it continues the encounter and checks again on later exchanges; it does not use an emergency combat-escape hop. Choose the enemy's exit before player ability selection; an equally preferred pair uses a 50/50 roll. Recheck the committed exit at resolution; if it is illegal, stay, spend the action, and start no escape cooldown. [[Combat Timing & Actions]] owns the full rules and five-world-turn cooldown baseline, ready on N+5 after success on N.
 
 These exit preferences do not replace the enemy's ordinary advance toward the objective.
 

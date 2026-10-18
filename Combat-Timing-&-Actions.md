@@ -10,7 +10,7 @@ A complete combat round advances the board by one world turn. V1 player movement
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
-After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. The confirmed cadence below places board movement before combat, established DoT ticks at turn start, and combat-applied DoT's first tick at turn end. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Cooldown ticks and duration expiration still need placement.
+After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. The confirmed cadence below places board movement before combat, established DoT ticks at turn start, and combat-applied DoT's first tick at turn end. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Escape cooldown readiness is defined by turn number below; other cooldown conventions and status expiration remain open.
 
 ## Shared Turn Cadence — Confirmed
 
@@ -24,7 +24,7 @@ The same turn cadence applies regardless of who initiates combat:
 
 This replaces any assumption that the player must choose exclusively between approaching and participating in a newly initiated exchange. Player-initiated engagement on the second step also gets its first exchange in that same world turn. It does not grant an opening attack outside the exchange or change Speed order.
 
-Units already in combat do not take ordinary board movement. Initial approach movement before an encounter is established is allowed; do not repeat it after the exchange. Multiple encounter attempts in one movement phase, control-effect restrictions on objective attacks, cooldown ticks, expiration, and terminal-event edge cases remain open. The turn is not fully specified until those details are resolved.
+Units already in combat do not take ordinary board movement. Initial approach movement before an encounter is established is allowed; do not repeat it after the exchange. Multiple encounter attempts in one movement phase, control-effect restrictions on objective attacks, other cooldown conventions, expiration, and terminal-event edge cases remain open. The turn is not fully specified until those details are resolved.
 
 ## Direct Damage and Death — Confirmed
 
@@ -66,13 +66,13 @@ Disengagement destinations must respect occupancy. Ending an encounter while adj
 Player disengagement is in V1 scope. Specific enemy types can attempt and choose disengagement; this is not universal behavior. The original fast-plus-disengagement test pairing is under review against a separate Disengager role; [[Prototypes]] tracks that roster decision.
 
 - Disengagement uses the actor's combat action and resolves in the normal Speed order.
-- Successful disengagement ends the encounter and relocates the escaping actor. The other actor keeps its tile.
+- A ready disengagement ability succeeds if its destination is legal when it resolves, subject to normal action restrictions; there is no escape-chance roll. Successful disengagement ends the encounter and relocates the escaping actor. The other actor keeps its tile.
 - Normally relocate one tile up, down, left, or right to an unoccupied destination; no diagonal step. The player chooses their exit. Enemies use the preference below.
 - Relocation replaces the escaping actor's ordinary board movement for that exchange; it does not grant an extra movement update.
 - Adjacency after exit does not automatically restart combat.
-- Player and enemy disengagement abilities have a **five-world-turn cooldown as an initial testing baseline**, tunable. Encounter transitions must not reset the remaining cooldown. Exact cooldown-start and tick boundaries remain open.
+- Player and enemy disengagement abilities have a **five-world-turn cooldown as an initial testing baseline**, tunable. Start it on successful escape on turn N; the ability is ready again on turn N+5. For example, use on turn 4, reuse on turn 9. Encounter transitions do not reset it; menus advance no time.
 
-These rules do not yet decide escape success/failure, additional resource costs, canceled-action refunds, or all blocked-exit cases. No complete Feint/escape ability definition is authored.
+Additional escape resource costs and control-effect restrictions remain open. A failed escape's resource handling is not decided by the canceled-opponent-action rule below.
 
 ### Enemy Exit Preference — Confirmed
 
@@ -82,7 +82,7 @@ Use directions relative to the objective, independent of horizontal or vertical 
 2. If neither sideways exit is available, prefer a forward exit toward the objective.
 3. Otherwise use a backward exit toward spawn.
 
-Tie-breaking between two sideways exits remains open. The Disengager requires an available ordinary exit before selecting its escape ability. These priorities apply to disengagement, not ordinary approach movement.
+When two exits have equal preference and are legal, roll 50/50 once at that choice, then commit to the selected exit for the exchange. The Disengager requires an available ordinary exit before selecting its escape ability. These priorities apply to disengagement, not ordinary approach movement.
 
 ### Blocked Enemy Escape — Confirmed Revision
 
@@ -90,7 +90,13 @@ The Disengager checks for a legal ordinary relocation before selecting disengage
 
 Ordinary emergency board hops and the dedicated Hopper's intentional movement are separate rules in [[Battlefield & Construction]]. They do not end an encounter or grant disengagement.
 
-Aim to make fully blocked exits extremely rare through field and occupancy design. No escape-availability guarantee has been validated. Exit revalidation if the board changes between selection and resolution remains to be specified.
+Aim to make fully blocked exits extremely rare through field and occupancy design. No escape-availability guarantee has been validated.
+
+### Exit Revalidation and Failed Escape — Confirmed
+
+Recheck the committed destination when the ability resolves. If it has become illegal, the actor stays in place, spends its combat action, and receives no escape cooldown. Do not silently choose another exit. Resource costs/refunds for this failed escape remain open until combat resources are defined.
+
+Under current rules, board movement finishes before escape intent is committed, so an exit ordinarily stays legal throughout the exchange. Revalidation is a safeguard for later effects such as displacement or other changes to occupancy/legality; it does not authorize adding those effects to V1.
 
 ## Pending Actions After Successful Disengagement — Confirmed
 
@@ -99,13 +105,13 @@ If the faster combatant successfully disengages before the slower combatant acts
 - Cancel a pending action that requires the departed opponent as its target.
 - Allow a self-directed action, such as protection or healing, to resolve if it remains valid under normal action rules.
 
-This applies whether the player or enemy disengages. It does not grant automatic escape success, change Speed order, or bypass other action restrictions. The exchange still advances the world turn under the shared-clock baseline. Costs/refunds for canceled actions remain unspecified.
+This applies whether the player or enemy disengages. A canceled opponent-dependent ability consumes the actor's action for that exchange, but spends no resource cost and starts no ability cooldown. Valid self-actions resolve under their normal costs. The exchange still advances the world turn; this does not bypass ordinary action restrictions.
 
 ## Enemy Disengagement Intent — Confirmed Requirement
 
 Make an enemy's planned disengagement unmistakable before the player commits an ability. Communicate its place in Speed order and the consequence that a successful faster escape cancels opponent-dependent actions while valid self-directed actions still resolve. This is a specific readability requirement, not a commitment to preview every enemy ability.
 
-Intent commitment timing, destination preview, and what can cause the plan to change remain to be specified. An escape-intent warning must not imply guaranteed success while success/legality rules remain open.
+Choose and commit the enemy's escape intent and destination after board movement and before the player selects an ability. Keep that choice for the exchange. Show the destination, action order, and whether a successful escape will cancel the player's opponent-targeted action. Revalidation can cause the committed escape to fail; it does not trigger hidden replanning.
 
 ## First-Exchange Escape — Comparison Test
 

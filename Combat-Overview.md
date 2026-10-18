@@ -37,7 +37,7 @@ Lose immediately when player health or objective health reaches zero. Defeat tak
 
 ## Preferred Presentation
 
-Show combat buttons or a panel while keeping the board visible, rather than repeatedly switching to a separate battle screen. This preserves awareness of other threats. Exact interface layout is open; action order is independent of the presentation. An enemy planning disengagement must give an unmistakable warning before the player commits, including the action-order/cancellation consequence. Intent commitment and change rules remain open.
+Show combat buttons or a panel while keeping the board visible, rather than repeatedly switching to a separate battle screen. This preserves awareness of other threats. Exact interface layout is open; action order is independent of the presentation. An enemy planning disengagement must give an unmistakable warning before the player commits, including the action-order/cancellation consequence. Commit the enemy's intent and destination before player ability selection and retain them for the exchange; show the destination and revalidate it when the ability resolves.
 
 ## Proposed Decision Loop
 
@@ -51,7 +51,7 @@ Higher Speed acts first; ties favor the player. Speed changes order rather than 
 
 Specific enemy types can attempt and choose to disengage. The earlier fast-plus-disengagement test pairing is under review in [[Prototypes]]. This does not grant escape behavior to all enemies. Disengagement uses the combat action and normal Speed order, with a five-world-turn cooldown testing baseline. Exit priorities, blocked-exit checks, and remaining open details are owned by [[Combat Timing & Actions]].
 
-When a faster actor successfully disengages, cancel the slower actor's pending action if it requires the departed opponent. Valid self-directed actions can still resolve. Cost/refund handling remains open in [[Combat Timing & Actions]].
+When a faster actor successfully disengages, cancel the slower actor's pending action if it requires the departed opponent. Valid self-directed actions can still resolve. An opponent-targeted action canceled by successful escape consumes the action but spends no resource cost and starts no cooldown; [[Combat Timing & Actions]] owns the rule.
 
 ## Unresolved Encounter Rules
 
