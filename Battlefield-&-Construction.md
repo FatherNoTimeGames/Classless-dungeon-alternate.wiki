@@ -37,13 +37,28 @@ Respect each unit's available movement allowance; this priority does not grant e
 
 An empty tile behind the enemy still prevents the ordinary fallback hop, even though the approach behavior does not choose to retreat into it. Hopping is an absolute last resort: do not treat an unpreferred backward step as a blocked tile. If no forward/sideways route exists but the rear is open, the enemy waits instead of hopping.
 
-A dedicated enemy that prioritizes hopping is under consideration as a separate authored exception, not an alteration of these default rules. Its permissions and inclusion in V1 are not yet agreed.
+A dedicated enemy that prioritizes hopping is under consideration as a separate authored exception, not an alteration of these default rules. Its hop cost is agreed below; complete permissions and inclusion in V1 remain under review.
 
 ### Conditional Overtaking Hop
 
-A faster enemy may hop over a slower enemy in front of it only when all other movement directions are blocked. An available ordinary alternative prevents this hop; it is not normal passing or a general permission to leap units. Units still cannot share a landing tile.
+The original overtaking case allows a faster enemy to hop over a slower enemy in front of it only when all other movement directions are blocked. The extension to other profiles is recorded under Board-Hop Cost and Readiness below; complete anti-boxing triggers remain to be specified. An available ordinary alternative prevents this hop; it is not normal passing or a general permission to leap units. Units still cannot share a landing tile.
 
 For the specified fast enemy, the hop lands exactly one tile beyond the slower enemy and consumes its full two-tile movement allowance. The landing must be empty, traversable, and within the board; an invalid landing makes the hop unavailable. Handling of blocked movement and whether every unequal-rate pairing qualifies remain open. Keep this ordinary-board-movement exception distinct from the already agreed emergency player-hop during disengagement. The latter is not removed by this decision.
+
+### Board-Hop Cost and Readiness — Confirmed
+
+A board hop replaces the enemy's entire available movement opportunity; it is not a universal two-movement-point cost. Emergency anti-boxing hops are available to normal, disengaging, and slow movement profiles as well as fast ones when their eligibility conditions are met. Ordinary enemies use them only as the last movement option before waiting. The dedicated Hopper's intentional hop has the same whole-opportunity cost.
+
+| Movement profile | Hop cost |
+| --- | --- |
+| Fast | Replaces both normal steps; no additional walking that turn. |
+| Regular / Disengager | Replaces the normal one-tile move. |
+| Slow | Requires a ready movement opportunity; consumes it, then returns to the normal waiting turn. Cannot hop during its scheduled waiting turn. |
+| Dedicated Hopper | Replaces its normal movement for that turn. |
+
+The landing must be empty, traversable, in bounds, and immediately beyond the obstruction. No extra ordinary movement follows the hop. This cost rule does not grant new combat disengagement options or bypass movement-preventing effects.
+
+The earlier fast-over-slower case retains its full-two-step cost. Broader anti-boxing eligibility, the dedicated Hopper's priorities, and revisions to approach behavior remain separate pending specifications; this agreement settles cost and readiness without completing those rules.
 
 ### Multi-Tile Movement and Diagonal Detours
 
