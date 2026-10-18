@@ -94,7 +94,7 @@ Fast enemies prefer a diagonal destination around a slower blocker before consid
 
 ## Objective Edge and Persistent Attackers
 
-The orphanage spans the destination edge with one shared health pool. Enemies occupy the adjacent playable line to attack it, remaining on the board rather than crossing out of bounds and disappearing. A fast enemy can attack that turn if its first step brings it adjacent. Arrival timing for other movement cases remains open. [[Combat Overview]] owns objective eligibility, testing baselines, and V1 outcomes; [[Combat Timing & Actions]] places attacks after combat and newly applied DoT's first tick.
+The orphanage spans the destination edge with one shared health pool. Enemies occupy the adjacent playable line to attack it, remaining on the board rather than crossing out of bounds and disappearing. An arrival-turn attack requires one unspent movement opportunity: a fast enemy may attack after its first step reaches adjacency, but not after its second; regular and slow enemies that spend their available move arriving must wait. Once stationed, all profiles may attack once per world turn, independent of movement rate. A player-engagement or disengagement turn prevents an additional objective attack. [[Combat Overview]] owns objective eligibility, testing baselines, and V1 outcomes; [[Combat Timing & Actions]] places attacks after combat and newly applied DoT's first tick.
 
 ## Terrain Obstructions — Provisional Default
 
