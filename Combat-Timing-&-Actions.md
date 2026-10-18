@@ -28,6 +28,10 @@ The earlier blanket statement that all board movement finishes before combat was
 
 Multiple encounter attempts or re-engagement during subsequent enemy movement, other cooldown conventions, control restrictions, and terminal-event edge cases remain open. The initial DoT tick is now explicitly post-exchange; this supersedes the earlier world-turn-end placement.
 
+## Progression Choice Timing — Confirmed
+
+Award practice from resolved qualifying events, then present earned level-two choices after the world turn finishes. Pause for selection; the unlock becomes available next turn. Do not interrupt an exchange or enemy movement, and do not advance time while selecting. [[Skills & Proficiencies]] owns practice eligibility and unlocks.
+
 ## Direct Damage and Death — Confirmed
 
 Resolve direct-damage deaths immediately. If the first combatant kills the second, the defeated combatant does not act. Exact simultaneous-death and reaction-chain handling remains open. DoT uses the separate schedule in [[Status Stacking & Control]].
@@ -65,7 +69,7 @@ Disengagement destinations must respect occupancy. Ending an encounter while adj
 
 ## Disengagement — Confirmed Rules
 
-Player disengagement is in V1 scope. The newly agreed regular-attack-only opening means its initial availability or unlock timing must be reconciled in [[Skills & Proficiencies]]; inclusion in V1 does not grant it at run start. Specific enemy types can attempt and choose disengagement; this is not universal behavior. The original fast-plus-disengagement test pairing is under review against a separate Disengager role; [[Prototypes]] tracks that roster decision.
+Player disengagement is in V1 scope. It is a core command available from run start, independent of skill level or passive/active choices. Specific enemy types can attempt and choose disengagement; this is not universal behavior. The original fast-plus-disengagement test pairing is under review against a separate Disengager role; [[Prototypes]] tracks that roster decision.
 
 - Disengagement uses the actor's combat action and resolves in the normal Speed order.
 - A ready disengagement ability succeeds if its destination is legal when it resolves, subject to normal action restrictions; there is no escape-chance roll. Successful disengagement ends the encounter and relocates the escaping actor. The other actor keeps its tile.

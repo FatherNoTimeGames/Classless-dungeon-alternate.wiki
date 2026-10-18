@@ -12,7 +12,7 @@ Use-based skill development and combinations are the central progression interes
 
 ## Starting Loadout — Confirmed Direction
 
-Begin a run by choosing a weapon from an initial two- or three-option pool plus a defensive option. Equipment determines use-based skill development and unlock access. Start with a regular attack; each skill's level-two choice offers a passive or active ability. [[Skills & Proficiencies]] owns the equipment details and unresolved practice rules. The defensive catalog, starting availability, and full-game persistence remain open. Rope is a prototype test provision intended to unlock later in the full game; it is not a confirmed permanent starting item.
+Begin a run by choosing a weapon from an initial two- or three-option pool plus a defensive option. Equipment determines use-based skill development and unlock access. The weapon starts with a regular attack, and core disengagement is immediately available. For testing, also choose an accessory with an initial ability; a permanent third starting slot remains open. Each skill's level-two choice offers a passive or active ability, presented after turn completion for use next turn. [[Skills & Proficiencies]] owns the equipment details and unresolved practice rules. The defensive catalog, starting availability, and full-game persistence remain open. Rope is a prototype test provision intended to unlock later in the full game; it is not a confirmed permanent starting item.
 
 ## Candidate Loop
 
