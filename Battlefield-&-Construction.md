@@ -31,27 +31,33 @@ Within the same movement-priority group, resolve enemies in spawn order, oldest 
 
 Each enemy checks the board after earlier movement has resolved. If an earlier enemy takes its intended tile, the later enemy chooses another legal movement under its movement rules or waits. A tile vacated earlier in the turn is available; do not predict that a later enemy will vacate its tile. Visual movement can still be presented together.
 
-The full ordering between movement-priority groups and remaining shared-clock phases are separate specifications.
+### Movement Group Order — Confirmed
 
-### Ordinary Approach Priority — Confirmed
+Resolve board movement in this order: player, fast enemies, regular enemies and Disengagers in one group, slow enemies, then dedicated Hoppers. Within each enemy group use oldest-spawned first. Resolve a fast enemy's two consecutive steps before proceeding to the next enemy; do not interleave steps between enemies. Each step checks current occupancy. Remaining shared-clock phases are separate specifications.
 
-1. Advance directly toward the objective.
-2. Prefer a valid diagonal detour around a blocker, paying its two-step cost.
-3. Move sideways to find a route.
-4. Use the conditional overtaking hop only when eligible.
-5. Otherwise wait.
+### Ordinary Routing — Under Revision
 
-Respect each unit's available movement allowance; this priority does not grant extra steps. Enemies do not normally choose backward movement toward spawn during approach. Backward disengagement remains separately allowed under its exit priorities.
+Forward progress, legal two-step diagonal detours, and sideways routes remain the basis of approach movement. The earlier routing order is being revised to account for engagement, backward fallback, and the player's ability to intercept enemies. The developer identified a risk that one-tile player movement cannot reliably catch enemies that actively avoid them. Do not finalize ordinary evasion behavior until this is resolved.
 
-An empty tile behind the enemy still prevents the ordinary fallback hop, even though the approach behavior does not choose to retreat into it. Hopping is an absolute last resort: do not treat an unpreferred backward step as a blocked tile. If no forward/sideways route exists but the rear is open, the enemy waits instead of hopping.
+Routing tie-breaks between equally valid directions remain open; stable per-enemy preferences and a 50/50 choice are alternatives under discussion. No random-routing policy is confirmed.
 
-A dedicated enemy that prioritizes hopping is under consideration as a separate authored exception, not an alteration of these default rules. Its hop cost is agreed below; complete permissions and inclusion in V1 remain under review.
+### Dedicated Hopper Routing — Confirmed
 
-### Conditional Overtaking Hop
+- Move forward normally when clear.
+- If a blocker is directly in the forward path and the opposite landing tile is legal, prefer hopping it over a sideways detour.
+- If neither forward movement nor a forward hop is possible, prefer an ordinary sideways walk over a sideways hop.
+- If no avoiding route is available, attempt legal engagement before retreating or waiting.
+- The player resolves first: player-initiated engagement prevents an ordinary board hop out of that encounter. Adjacency alone does not trigger hopping; the blocker must be in the chosen path.
 
-The original overtaking case allows a faster enemy to hop over a slower enemy in front of it only when all other movement directions are blocked. The extension to other profiles is recorded under Board-Hop Cost and Readiness below; complete anti-boxing triggers remain to be specified. An available ordinary alternative prevents this hop; it is not normal passing or a general permission to leap units. Units still cannot share a landing tile.
+A dedicated hop can cross a unit, including the player, or an obstruction, with an empty, traversable, in-bounds landing immediately beyond it. It consumes the whole ready movement opportunity. This does not grant a combat disengagement ability. Inclusion of all five roles in V1 remains under roster review.
 
-For the specified fast enemy, the hop lands exactly one tile beyond the slower enemy and consumes its full two-tile movement allowance. The landing must be empty, traversable, and within the board; an invalid landing makes the hop unavailable. Handling of blocked movement and whether every unequal-rate pairing qualifies remain open. Keep this ordinary-board-movement exception distinct from the already agreed emergency player-hop during disengagement. The latter is not removed by this decision.
+### Emergency Anti-Boxing Hop — Confirmed
+
+For ordinary non-Hopper enemies, an emergency board hop is available only when no ordinary adjacent movement or legal engagement is available. It is the last movement option before waiting. An open backward tile prevents this hop; an unpreferred direction is not a blocked direction. The landing immediately beyond the blocker must be empty, traversable, and in bounds. If no valid hop exists, wait.
+
+This replaces the earlier restriction to a faster enemy overtaking a slower one. All ordinary movement profiles may use the fallback when ready; their cost is defined below. The dedicated Hopper has the separate proactive exception above.
+
+The future construction system may need a distinct rule when no route to the objective exists despite locally open tiles. That global-route exception is deferred, not implied by this local rule. Board hops do not add combat disengagement options.
 
 ### Board-Hop Cost and Readiness — Confirmed
 
@@ -66,7 +72,7 @@ A board hop replaces the enemy's entire available movement opportunity; it is no
 
 The landing must be empty, traversable, in bounds, and immediately beyond the obstruction. No extra ordinary movement follows the hop. This cost rule does not grant new combat disengagement options or bypass movement-preventing effects.
 
-The earlier fast-over-slower case retains its full-two-step cost. Broader anti-boxing eligibility, the dedicated Hopper's priorities, and revisions to approach behavior remain separate pending specifications; this agreement settles cost and readiness without completing those rules.
+Ordinary routing and full world-turn sequencing remain open; the hop rules do not complete those systems.
 
 ### Multi-Tile Movement and Diagonal Detours
 
@@ -112,7 +118,7 @@ Barricades and persistent hazardous ground are examples, not a committed constru
 
 ## Open Rules
 
-- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, priority between groups, remaining competing-move cases, and overtaking-hop details.
+- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, ordinary interception/avoidance behavior, directional ties, and remaining competing-move cases.
 - If terrain obstructions are reconsidered later, their layouts, generation/authoring method, and escape-availability constraints.
 - Construction costs, placement limits, action cost, durability, removal, and repairs.
 - Enemy behavior when routes are blocked: attacking obstacles, rerouting, or restricted placement.
