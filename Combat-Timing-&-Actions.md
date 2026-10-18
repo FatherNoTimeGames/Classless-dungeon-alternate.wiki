@@ -6,7 +6,7 @@
 
 ## V1 Shared Clock Baseline
 
-A complete combat round advances the board by one world turn. V1 player movement covers one adjacent tile per action in four directions; a movement or Wait action advances one world turn. Enemy board-movement profiles include two tiles per turn and one tile per two turns; movement progress and phases remain open in [[Battlefield & Construction]]. Attempting occupied-tile entry initiates combat without spending a board action or advancing time; unrelated blocked moves remain open. Thinking and navigating menus do not advance time. Harvesting and construction are deferred from V1; their future time costs remain open.
+A complete combat round advances the board by one world turn. V1 player movement allows up to two consecutive orthogonal steps per board action, with each direction chosen before world-turn resolution; a movement or Wait action advances one world turn. Enemy board-movement profiles include two tiles per turn and one tile per two turns; movement progress and phases remain open in [[Battlefield & Construction]]. Attempting occupied-tile entry initiates combat without spending a board action or advancing time; unrelated blocked moves remain open. Thinking and navigating menus do not advance time. Harvesting and construction are deferred from V1; their future time costs remain open.
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
@@ -29,7 +29,7 @@ These requirements constrain a shared-clock design; they do not settle its detai
 - Combat controls become available, the player chooses an ability, and the ensuing exchange advances the world turn.
 - Other actors use the same world-turn clock. Initiation must not create a separate movement/update step for other enemies.
 
-If an enemy initiates during board advancement, preserve the current turn's state and avoid repeating already-resolved movement when the exchange advances time. The exact phase sequence needs specification.
+If an enemy initiates during board advancement, preserve the current turn's state and avoid repeating already-resolved movement when the exchange advances time. The player can also take a legal first step, then initiate by attempting occupied-tile entry on the second step, remaining on the intermediate tile. Define the exact combined approach/exchange sequence without duplicate updates.
 
 ## Action Order — Confirmed
 
@@ -45,7 +45,7 @@ Disengagement destinations must respect occupancy. Ending an encounter while adj
 
 ## Disengagement — Confirmed Rules
 
-Player disengagement is in V1 scope. Specific enemy types can attempt and choose disengagement; this is not universal behavior. V1 uses the existing fast objective-focused enemy to test escaping and resuming its approach. Its decision conditions remain open; no fourth enemy type is required.
+Player disengagement is in V1 scope. Specific enemy types can attempt and choose disengagement; this is not universal behavior. The original fast-plus-disengagement test pairing is under review against a separate Disengager role; [[Prototypes]] tracks that roster decision.
 
 - Disengagement uses the actor's combat action and resolves in the normal Speed order.
 - Successful disengagement ends the encounter and relocates the escaping actor. The other actor keeps its tile.
@@ -64,15 +64,15 @@ Use directions relative to the objective, independent of horizontal or vertical 
 2. If neither sideways exit is available, prefer a forward exit toward the objective.
 3. Otherwise use a backward exit toward spawn.
 
-Tie-breaking between two sideways exits remains open. Evaluate available exits before considering the hop exception. These priorities apply to disengagement, not ordinary approach movement.
+Tie-breaking between two sideways exits remains open. The Disengager requires an available ordinary exit before selecting its escape ability. These priorities apply to disengagement, not ordinary approach movement.
 
-### V1 Player-Hop Exception — Confirmed Direction
+### Blocked Enemy Escape — Confirmed Revision
 
-Enemies do not hop over the player by default. If there is no other exit and the player occupies the only escape route, the enemy can hop over the player. This is an exception to the usual adjacent-tile exit. It does not grant general jumping over obstacles or enemies; the separate conditional faster-over-slower board hop is owned by [[Battlefield & Construction]].
+The Disengager checks for a legal ordinary relocation before selecting disengagement. If blocked on every side except the player's direction, it continues fighting and checks again each exchange. It does not hop over the player to escape combat. This supersedes the earlier emergency combat-escape hop.
 
-The hop lands exactly one tile beyond the player in the jump direction. That landing tile must be empty, traversable, and within the board; otherwise the hop is unavailable. The exception never permits occupying the player's tile.
+Ordinary emergency board hops and the dedicated Hopper's intentional movement are separate rules in [[Battlefield & Construction]]. They do not end an encounter or grant disengagement.
 
-An escape-capable enemy being left without an ordinary exit or valid fallback hop must be an extremely rare edge case; aim to eliminate it through field/occupancy design. This is a design requirement, not a proven guarantee. See [[Battlefield & Construction]] for obstruction and persistence work.
+Aim to make fully blocked exits extremely rare through field and occupancy design. No escape-availability guarantee has been validated. Exit revalidation if the board changes between selection and resolution remains to be specified.
 
 ## Pending Actions After Successful Disengagement — Confirmed
 

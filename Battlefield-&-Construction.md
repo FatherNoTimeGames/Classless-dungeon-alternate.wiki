@@ -10,7 +10,7 @@ The board supports movement, interception, and defense of one place. There are n
 
 The board is one broad gridded corridor with lateral movement, not a one-tile-wide track or separately partitioned lanes. Ball x Pit and Plants vs Zombies are layout references; their combat, pacing, physics, and towers are not adopted. Horizontal versus vertical presentation and exact dimensions remain open. Keep movement and exit rules orientation-independent. Four possible approach-direction stage variants could later imply that the objective is surrounded; this is an exploratory presentation/content idea, not four simultaneous lanes or an increase to V1's one-board scope.
 
-V1 uses one authored board and predictable approach paths. The accepted player movement model is four-directional movement, one adjacent tile per movement action, and a Wait action. Ordinary movement or waiting advances one world turn; initiation is a zero-time exception, not completed movement. Enemy movement rates may differ.
+V1 uses one authored board and predictable approach paths. The accepted player movement model allows up to two consecutive orthogonal steps per board action, plus a Wait action. The player chooses each step's direction before the world turn resolves; a two-step move can turn. Ordinary movement or waiting advances one world turn; initiation is a zero-time exception, not completed movement. Enemy movement rates may differ.
 
 ## Shared Occupancy and Enemy Movement Rates — Confirmed
 
@@ -23,7 +23,7 @@ The specified board-movement profiles are:
 | Fast enemy | Two tiles per world turn. |
 | Slow enemy | One tile per two world turns. |
 
-These describe board traversal, not the combat Speed value used for action order. Enemy-type assignments, movement phase/progress, and blocked-turn accounting remain open. The player retains the one-tile-per-movement-action baseline.
+These describe board traversal, not the combat Speed value used for action order. Enemy-type assignments, movement phase/progress, and blocked-turn accounting remain open. The player has up to two orthogonal steps per board action by default, superseding the earlier one-tile limit.
 
 ### Equal-Priority Movement Resolution — Confirmed
 
@@ -35,11 +35,19 @@ Each enemy checks the board after earlier movement has resolved. If an earlier e
 
 Resolve board movement in this order: player, fast enemies, regular enemies and Disengagers in one group, slow enemies, then dedicated Hoppers. Within each enemy group use oldest-spawned first. Resolve a fast enemy's two consecutive steps before proceeding to the next enemy; do not interleave steps between enemies. Each step checks current occupancy. Remaining shared-clock phases are separate specifications.
 
-### Ordinary Routing — Under Revision
+### Ordinary Routing — Confirmed Direction
 
-Forward progress, legal two-step diagonal detours, and sideways routes remain the basis of approach movement. The earlier routing order is being revised to account for engagement, backward fallback, and the player's ability to intercept enemies. The developer identified a risk that one-tile player movement cannot reliably catch enemies that actively avoid them. Do not finalize ordinary evasion behavior until this is resolved.
+Ordinary enemies prioritize reaching the objective. They do not deliberately avoid the player's surrounding area or reroute solely because a tile is adjacent to the player. Consider the player as a blocker when selecting a step into the player's occupied tile. Forward progress, legal two-step diagonal detours, and sideways routes remain the basis of approach movement; the precise ordering of rerouting around a directly blocking player versus engaging remains to be completed.
 
-Routing tie-breaks between equally valid directions remain open; stable per-enemy preferences and a 50/50 choice are alternatives under discussion. No random-routing policy is confirmed.
+Routing tie-breaks between equally valid directions remain open. A fresh 50/50 roll per movement decision has been recommended, rather than a permanent preference assigned at spawn; the developer has requested clarification and has not confirmed either model.
+
+### Player Step Selection and Engagement — Confirmed
+
+The player may choose a different orthogonal direction for each of the two steps before world-turn resolution. The first step must be legal. If it leaves the player orthogonally adjacent to an enemy, the second step may attempt entry into that enemy's tile to initiate combat. Adjacency alone still does not initiate an encounter.
+
+The attempted occupied-tile entry does not complete: the player remains on the first-step tile and the enemy retains its tile. Initiation itself advances no time and grants no free attack. Detailed sequencing of the combined approach/first exchange belongs to [[Combat Timing & Actions]] and remains to be finalized without duplicate world updates. First-step engagement remains possible under the existing occupied-tile rule.
+
+A future dash granted through a tutorial orphanage or player upgrade is an exploratory idea, not a selected ability, acquisition system, or V1 requirement.
 
 ### Dedicated Hopper Routing — Confirmed
 
@@ -72,11 +80,11 @@ A board hop replaces the enemy's entire available movement opportunity; it is no
 
 The landing must be empty, traversable, in bounds, and immediately beyond the obstruction. No extra ordinary movement follows the hop. This cost rule does not grant new combat disengagement options or bypass movement-preventing effects.
 
-Ordinary routing and full world-turn sequencing remain open; the hop rules do not complete those systems.
+The remaining direct-blocker routing details and full world-turn sequencing remain open; the hop rules do not complete those systems.
 
 ### Multi-Tile Movement and Diagonal Detours
 
-Ordinary two-tile movement resolves as two consecutive orthogonal one-tile steps, checking occupancy at each step. Attempted entry into the player's tile initiates combat rather than silently skipping over the player. The separate disengagement player-hop is unchanged.
+Ordinary two-tile movement resolves as two consecutive orthogonal one-tile steps, checking occupancy at each step. Attempted entry into the player's tile initiates combat rather than silently skipping over the player. Combat disengagement uses its own exit rules; board hopping does not create an escape ability.
 
 Fast enemies prefer a diagonal destination around a slower blocker before considering a hop. Reach that destination through two legal orthogonal steps, costing two movement tiles and requiring a clear intermediate tile. Check occupancy at each step. An empty diagonal destination alone is insufficient if neither intermediate path is legal; this does not grant a direct diagonal step or corner-cutting.
 
@@ -98,13 +106,13 @@ Both combatants retain their tiles at entry. Initiation costs no normal board ac
 
 ## Disengagement Movement
 
-Successful disengagement normally moves the escaping actor to an unoccupied up/down/left/right tile as its action, with no extra ordinary board move in that exchange. Enemy exits prefer sideways, then toward the objective, then toward spawn. Only when no other exit exists and the player blocks the sole route may a V1 enemy hop over the player, landing one tile beyond on an empty, traversable, in-bounds tile. [[Combat Timing & Actions]] owns the complete rules and five-world-turn cooldown baseline.
+Successful disengagement normally moves the escaping actor to an unoccupied up/down/left/right tile as its action, with no extra ordinary board move in that exchange. Enemy exits prefer sideways, then toward the objective, then toward spawn. The Disengager checks for an available ordinary exit before selecting escape. If no valid exit exists, it continues the encounter and checks again on later exchanges; it does not use an emergency combat-escape hop. [[Combat Timing & Actions]] owns the complete rules and five-world-turn cooldown baseline.
 
 These exit preferences do not replace the enemy's ordinary advance toward the objective.
 
 ## Escape Availability and Obstruction Persistence
 
-An enemy having neither an ordinary escape tile nor a valid fallback hop should be extremely rare; design toward making it impossible. Never resolve this by landing on occupied, impassable, or out-of-bounds tiles.
+An enemy having no ordinary escape tile should be extremely rare; design toward making it impossible. A blocked Disengager continues combat rather than forcing an escape. Never resolve this by landing on occupied, impassable, or out-of-bounds tiles.
 
 Static board layout alone cannot establish availability under all enemy/player occupancy. Under the no-authored-obstruction baseline, first consider borders, unit crowding, and spawn placement. If blocking terrain or constructions are introduced later, assess chokepoints and obstruction availability/lifetime together. Decide which obstructions persist across turns, encounters, or stages; do not assume permanent blocking. Define and validate an availability rule before claiming an escape guarantee. No reservation, placement restriction, obstruction lifetime, or blocking fallback has yet been selected.
 
@@ -118,7 +126,7 @@ Barricades and persistent hazardous ground are examples, not a committed constru
 
 ## Open Rules
 
-- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, ordinary interception/avoidance behavior, directional ties, and remaining competing-move cases.
+- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, direct-player-blocker routing, directional ties, and remaining competing-move cases.
 - If terrain obstructions are reconsidered later, their layouts, generation/authoring method, and escape-availability constraints.
 - Construction costs, placement limits, action cost, durability, removal, and repairs.
 - Enemy behavior when routes are blocked: attacking obstacles, rerouting, or restricted placement.

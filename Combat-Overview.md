@@ -25,13 +25,13 @@ V1 tests one combat round per board turn and includes disengagement; detailed se
 
 Higher Speed acts first; ties favor the player. Speed changes order rather than action count. The player sees the expected order before committing. See [[Combat Timing & Actions]] for the full rule.
 
-Specific enemy types can attempt and choose to disengage. V1 uses the existing fast objective-focused enemy to test escape and resuming its approach. This does not grant escape behavior to all enemies. Disengagement uses the combat action and normal Speed order, with a five-world-turn cooldown testing baseline. Exit priorities, the exceptional player-hop, and remaining open details are owned by [[Combat Timing & Actions]].
+Specific enemy types can attempt and choose to disengage. The earlier fast-plus-disengagement test pairing is under review in [[Prototypes]]. This does not grant escape behavior to all enemies. Disengagement uses the combat action and normal Speed order, with a five-world-turn cooldown testing baseline. Exit priorities, blocked-exit checks, and remaining open details are owned by [[Combat Timing & Actions]].
 
 When a faster actor successfully disengages, cancel the slower actor's pending action if it requires the departed opponent. Valid self-directed actions can still resolve. Cost/refund handling remains open in [[Combat Timing & Actions]].
 
 ## Unresolved Encounter Rules
 
-V1 starts with one opponent per encounter. Define targeting, ability costs, enemy responses, victory rewards, player defeat, and additional arrivals. Action order and pending-action handling after successful disengagement are confirmed; other cancellation and disengagement details remain open. Entry positions remain unchanged; ordinary escape exits are adjacent and unoccupied. Fallback hops land one tile beyond the player only on an empty, traversable, in-bounds tile; handling layouts/occupancy without any valid escape and additional-arrival behavior remain open. Adjacency does not add an enemy to combat by itself.
+V1 starts with one opponent per encounter. Define targeting, ability costs, enemy responses, victory rewards, player defeat, and additional arrivals. Action order and pending-action handling after successful disengagement are confirmed; other cancellation and disengagement details remain open. Entry positions remain unchanged; ordinary escape exits are adjacent and unoccupied. A Disengager without a legal ordinary exit continues fighting; it cannot use an emergency hop to escape combat. Remaining exit timing and additional-arrival behavior are open. Adjacency does not add an enemy to combat by itself.
 
 The defended objective should create understandable priorities. Exact spawn information, previews beyond the required disengagement warning, and detailed UI layout remain design work.
 
