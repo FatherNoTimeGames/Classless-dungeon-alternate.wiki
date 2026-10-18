@@ -27,7 +27,22 @@ Count each DoT instance's remaining damage ticks. A three-tick instance applied 
 
 Reapplication adds a separate instance of the same effect with its own remaining duration. Instances contribute their scheduled damage independently; adding one does not refresh the others or merge them into one shared intensity/duration pool. This independent-duration model is the current testing approach. Instance limits, damage values, source attribution, and removal targeting remain open; do not infer an unlimited-stack rule.
 
-The developer tentatively favors remaining duration as the number on a debuff icon rather than intensity/instance count. This is a UI proposal, not a settled display rule. Which duration a grouped icon would show when instances differ, and how to inspect the individual instances, remain open.
+### Per-Instance DoT Icons — Confirmed
+
+Each active DoT instance has its own debuff icon, including repeated applications of the same effect. Its number is that instance's remaining damage ticks, not intensity or a combined stack count. A new instance appears next to existing instances without resetting their counters. When an instance deals its scheduled tick, reduce its displayed count by one; remove it after its final tick.
+
+Example with two five-tick Bleeds (illustrative duration, not a selected balance value):
+
+| Event | First Bleed | Second Bleed |
+| --- | --- | --- |
+| Apply first instance during combat on N | 5 | — |
+| Application-turn end: first instance ticks | 4 | — |
+| Start of N+1: first instance ticks | 3 | — |
+| Apply second instance during combat on N+1 | 3 | 5 |
+| End of N+1: only the new instance ticks | 3 | 4 |
+| Start of N+2: both instances tick | 2 | 3 |
+
+An existing instance does not gain an extra end-of-turn tick when another is applied. This table specifies counters and scheduled DoT events; board/combat movement order remains owned by [[Combat Timing & Actions]]. Overflow layout and inspection details remain open, but separate instance icons and remaining-tick counters are confirmed.
 
 ## Snare — Confirmed
 
