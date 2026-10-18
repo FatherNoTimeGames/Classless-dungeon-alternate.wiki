@@ -23,7 +23,7 @@ The specified board-movement profiles are:
 | Fast enemy | Two tiles per world turn. |
 | Slow enemy | One tile per two world turns. |
 
-These describe board traversal, not the combat Speed value used for action order. Enemy-type assignments, movement phase/progress, and blocked-turn accounting remain open. The player has up to two orthogonal steps per board action by default, superseding the earlier one-tile limit.
+These describe board traversal, not the combat Speed value used for action order. Enemy-type assignments, other movement phase/progress and blocked-turn cases remain open; Snare readiness is defined in [[Status Stacking & Control]]. The player has up to two orthogonal steps per board action by default, superseding the earlier one-tile limit.
 
 ### Equal-Priority Movement Resolution — Confirmed
 
@@ -91,6 +91,10 @@ The remaining direct-blocker routing details and full world-turn sequencing rema
 Ordinary two-tile movement resolves as two consecutive orthogonal one-tile steps, checking occupancy at each step. Attempted entry into the player's tile initiates combat rather than silently skipping over the player. Combat disengagement uses its own exit rules; board hopping does not create an escape ability.
 
 Fast enemies prefer a diagonal destination around a slower blocker before considering a hop. Reach that destination through two legal orthogonal steps, costing two movement tiles and requiring a clear intermediate tile. Check occupancy at each step. An empty diagonal destination alone is insufficient if neither intermediate path is legal; this does not grant a direct diagonal step or corner-cutting.
+
+## Snare and Movement Readiness
+
+A world turn has one movement phase; a fast enemy's two steps occur within it. Snare blocks walking, hopping, and disengagement relocation. It stops remaining steps if entered mid-movement. Preserve at most one ready movement opportunity without banking missed movement. A slow enemy's waiting turn overlaps with Snare; a blocked ready move stays ready until legal, then resumes the wait/move cycle. [[Status Stacking & Control]] owns duration, reapplication, examples, and UI terminology.
 
 ## Objective Edge and Persistent Attackers
 

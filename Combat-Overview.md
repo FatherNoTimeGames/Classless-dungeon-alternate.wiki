@@ -26,7 +26,7 @@ Persistent attacking is an explicitly selected experiment, not validated final b
 
 ### Remaining Objective Rules
 
-- Whether particular control effects prevent objective attacks; movement rates alone do not determine stationed attack frequency.
+- Restrictions from control effects other than Snare; Snare permits stationary objective attacks, and movement rates alone do not determine stationed attack frequency.
 - Objective-attack ordering among several eligible enemies, exact values, and defeat presentation.
 
 ## V1 Victory, Defeat, and Restart — Confirmed

@@ -2,7 +2,7 @@
 
 # Status Stacking & Control
 
-**Status: DoT tick timing and immediate direct-damage deaths are confirmed. The effect roster, values, and remaining status rules are open.**
+**Status: Snare behavior, movement readiness, and independent DoT instances/timing are confirmed. The skill/effect roster, numerical values, and remaining status rules are open.**
 
 ## Cross-Mode Purpose
 
@@ -17,13 +17,47 @@ Ongoing damage could finish an enemy while the player acts elsewhere. Slow could
 - Apply scheduled beginning-of-turn damage and remove enemies it kills before they can move or damage the objective. This applies outside encounters as well as during them.
 - A combat application on turn N therefore ticks at the end of N and again at the beginning of N+1, if still active. These adjacent boundary ticks are intentional; do not add another board/combat-mode tick.
 
-This prevents an enemy killed by its scheduled DoT tick from first damaging the objective that turn. Duration counting, expiration relative to the final tick, stacking/reapplication, source credit, and effects first applied outside combat remain open. No damage values or tick counts have been chosen.
+This prevents an enemy killed by its scheduled DoT tick from first damaging the objective that turn. Source credit and effects first applied outside combat remain open. No damage values or tick counts have been chosen.
 
 Direct damage resolves death immediately; a defeated combatant loses its pending action. [[Combat Timing & Actions]] owns the turn cadence and combat order.
 
+## DoT Duration and Independent Instances — Confirmed
+
+Count each DoT instance's remaining damage ticks. A three-tick instance applied in combat on turn N ticks at the end of N, at the beginning of N+1, and at the beginning of N+2, then expires after its final tick. This is an example of the counting rule, not a selected three-tick balance value.
+
+Reapplication adds a separate instance of the same effect with its own remaining duration. Instances contribute their scheduled damage independently; adding one does not refresh the others or merge them into one shared intensity/duration pool. This independent-duration model is the current testing approach. Instance limits, damage values, source attribution, and removal targeting remain open; do not infer an unlimited-stack rule.
+
+The developer tentatively favors remaining duration as the number on a debuff icon rather than intensity/instance count. This is a UI proposal, not a settled display rule. Which duration a grouped icon would show when instances differ, and how to inspect the individual instances, remain open.
+
+## Snare — Confirmed
+
+Snare prevents ordinary walking, hopping, and disengagement relocation. It does not prevent stationary combat abilities or an objective attack by an enemy already adjacent. Clearly mark relocation-dependent abilities unavailable while snared. It is a movement restriction, not a stun.
+
+There is one board movement phase per world turn. Fast enemies can take two steps within it; neither step is a separate phase or turn. The UI calls Snare duration **turns**; movement-phase wording is only used here to specify exact timing.
+
+- A one-turn Snare applied during combat remains through the next movement phase and expires after that phase.
+- Entering a snaring tile during movement stops remaining steps immediately, then holds the unit through the following movement phase before expiring. A fast enemy entering on step one loses step two; that does not count as another turn.
+- Reapplying Snare keeps the longer of its current remaining duration or the new application's duration. Do not add durations together or shorten an existing Snare.
+
+These timing rules do not add snaring terrain to V1; field hazards remain optional follow-up scope in [[Prototypes]]. Numerical durations remain to be selected for specific effects.
+
+## Blocked Movement Readiness — Confirmed
+
+Movement-blocking effects preserve at most one ready movement opportunity; missed movement never accumulates into later bursts. Fast enemies do not bank missed steps.
+
+A slow enemy normally waits, moves, waits, moves. Its waiting turn can overlap with Snare. If Snare prevents a ready move, keep that opportunity ready until movement is legal, then return to the normal waiting turn after the move.
+
+Examples:
+
+- Snared on a scheduled waiting turn: it still waits; the restriction and waiting turn overlap.
+- Snared on a scheduled moving turn: it retains one ready opportunity and moves at its next legal movement phase.
+- Enters a one-turn snare on a moving turn: its next waiting turn overlaps with the snare, and it can move on the following turn.
+
+Queued readiness is not a reservation of a destination; current occupancy and legal movement rules still apply.
+
 ## Required Decisions
 
-- Define duration units, expiration boundaries, stacking, reapplication, source attribution, and non-DoT timing. Preserve the confirmed DoT schedule above.
+- Define source attribution, instance limits/removal, other effects' timing, and the remaining UI choices. Preserve the confirmed DoT and Snare rules above.
 - State whether and how each effect operates outside encounters. Slow needs explicit board-movement and combat meanings; do not infer both from its name.
 - Decide what persists through disengagement, enemy death, encounter transitions, and run boundaries.
 - Define how out-of-combat DoT kills affect rewards and skill practice; their timing follows the confirmed schedule.

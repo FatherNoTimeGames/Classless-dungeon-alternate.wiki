@@ -10,7 +10,7 @@ A complete combat round advances the board by one world turn. V1 player movement
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
-After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. The confirmed cadence below places board movement before combat, established DoT ticks at turn start, and combat-applied DoT's first tick at turn end. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Escape cooldown readiness is defined by turn number below; other cooldown conventions and status expiration remain open.
+After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. The confirmed cadence below places board movement before combat, established DoT ticks at turn start, and combat-applied DoT's first tick at turn end. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Escape cooldown readiness is defined by turn number below; other cooldown conventions and effects beyond the defined DoT/Snare expiration rules remain open.
 
 ## Shared Turn Cadence — Confirmed
 
@@ -24,7 +24,7 @@ The same turn cadence applies regardless of who initiates combat:
 
 This replaces any assumption that the player must choose exclusively between approaching and participating in a newly initiated exchange. Player-initiated engagement on the second step also gets its first exchange in that same world turn. It does not grant an opening attack outside the exchange or change Speed order.
 
-Units already in combat do not take ordinary board movement. Initial approach movement before an encounter is established is allowed; do not repeat it after the exchange. Multiple encounter attempts in one movement phase, control-effect restrictions on objective attacks, other cooldown conventions, expiration, and terminal-event edge cases remain open. The turn is not fully specified until those details are resolved.
+Units already in combat do not take ordinary board movement. Initial approach movement before an encounter is established is allowed; do not repeat it after the exchange. Multiple encounter attempts in one movement phase, control-effect restrictions on objective attacks, other cooldown conventions, other effects' expiration, and terminal-event edge cases remain open. The turn is not fully specified until those details are resolved.
 
 ## Direct Damage and Death — Confirmed
 
@@ -72,7 +72,7 @@ Player disengagement is in V1 scope. Specific enemy types can attempt and choose
 - Adjacency after exit does not automatically restart combat.
 - Player and enemy disengagement abilities have a **five-world-turn cooldown as an initial testing baseline**, tunable. Start it on successful escape on turn N; the ability is ready again on turn N+5. For example, use on turn 4, reuse on turn 9. Encounter transitions do not reset it; menus advance no time.
 
-Additional escape resource costs and control-effect restrictions remain open. A failed escape's resource handling is not decided by the canceled-opponent-action rule below.
+Snare prevents disengagement relocation, and relocation-dependent abilities are unavailable while it is active. Additional escape resource costs and other control-effect restrictions remain open. A failed escape's resource handling is not decided by the canceled-opponent-action rule below.
 
 ### Enemy Exit Preference — Confirmed
 
