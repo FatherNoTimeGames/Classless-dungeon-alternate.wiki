@@ -39,7 +39,11 @@ Resolve board movement in this order: player, fast enemies, regular enemies and 
 
 Ordinary enemies prioritize reaching the objective. They do not deliberately avoid the player's surrounding area or reroute solely because a tile is adjacent to the player. Consider the player as a blocker when selecting a step into the player's occupied tile. Forward progress, legal two-step diagonal detours, and sideways routes remain the basis of approach movement; the precise ordering of rerouting around a directly blocking player versus engaging remains to be completed.
 
-Routing tie-breaks between equally valid directions remain open. A fresh 50/50 roll per movement decision has been recommended, rather than a permanent preference assigned at spawn; the developer has requested clarification and has not confirmed either model.
+### Equally Good Routes — Confirmed
+
+When two legal routes have equal priority, use a fresh 50/50 roll at that movement choice. Check legality and routing priority before rolling. Use the result for that choice; do not reroll the same decision while checking or displaying it. A later equal-choice decision gets a new roll. Enemies do not receive a permanent left/right preference at spawn.
+
+This breaks routing ties between directions, not movement-order ties between enemies; those still use oldest-spawned first. Combat disengagement exit ties remain a separate open rule.
 
 ### Player Step Selection and Engagement — Confirmed
 
@@ -126,7 +130,7 @@ Barricades and persistent hazardous ground are examples, not a committed constru
 
 ## Open Rules
 
-- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, direct-player-blocker routing, directional ties, and remaining competing-move cases.
+- Board dimensions/orientation, blocked-movement accounting, enemy approach/spawn rules, movement progress, direct-player-blocker routing and remaining competing-move cases.
 - If terrain obstructions are reconsidered later, their layouts, generation/authoring method, and escape-availability constraints.
 - Construction costs, placement limits, action cost, durability, removal, and repairs.
 - Enemy behavior when routes are blocked: attacking obstacles, rerouting, or restricted placement.
