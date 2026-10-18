@@ -10,6 +10,10 @@ V1 uses a fixed finite scenario: win after the spawn sequence is exhausted and n
 
 Use-based skill development and combinations are the central progression interest. Resource-funded base meta-upgrades are proposed; no upgrade tree or permanent bonus is authored.
 
+## Starting Loadout — Confirmed Direction
+
+Begin a run by choosing a weapon from an initial two- or three-option pool plus a defensive option. Equipment determines use-based skill development and unlock access. Start with a regular attack; each skill's level-two choice offers a passive or active ability. [[Skills & Proficiencies]] owns the equipment details and unresolved practice rules. The defensive catalog, starting availability, and full-game persistence remain open. Rope is a prototype test provision intended to unlock later in the full game; it is not a confirmed permanent starting item.
+
 ## Candidate Loop
 
 Prepare a build, defend the objective through board movement and encounters, develop skills through use, and adapt to new threats and opportunities. Harvesting and field construction may support this loop if retained.

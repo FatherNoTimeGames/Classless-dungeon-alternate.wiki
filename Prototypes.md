@@ -29,7 +29,15 @@ Test one complete defense scenario: navigate to intercept enemies, fight through
 
 ## Initial Test Content
 
-Working content targets accepted for V1: three skills, each with a starting action and one earned development; three enemy types (basic, fast objective threat, durable); and one short scenario with a fixed spawn sequence for comparisons. These are prototype targets, not a release content quota. The specific skill roster and numerical content remain open. The earlier fast-plus-disengagement pairing is under roster review below. Make its escape intent obvious before commitment and compare first-exchange escape allowed versus locked; neither policy is selected.
+### Equipment-First Opening — Confirmed Revision
+
+Start with a chosen weapon and defensive option; only a regular weapon attack is initially available as a skill combat ability. Equipment drives use-based practice and a level-two choice between one passive and one active. Sickle is the Bleed test weapon without Bleed on its regular attack; shield supplies base defense and offers passive versus active Guard at level 2. Rope is provided for testing ahead of its intended later full-game unlock, but its slot, access timing, use, and practice remain open. [[Skills & Proficiencies]] owns the detail.
+
+The earlier three-skills/three-starting-actions content target below is under revision. It must not grant immediate Bleed, Snare, or Guard actions contrary to the new opening. Reassess the test loadouts, ability branches, progression opportunities, and existing V1 disengagement access before finalizing this fixture. Persistent capped Guard and action-only skill ability costs are agreed in [[Resources]].
+
+### Earlier Content Target — Under Review
+
+Earlier working content targets, now under review: three skills, each with a starting action and one earned development; three enemy types (basic, fast objective threat, durable); and one short scenario with a fixed spawn sequence for comparisons. These are prototype targets, not a release content quota. The specific skill roster and numerical content remain open. The earlier fast-plus-disengagement pairing is under roster review below. Make its escape intent obvious before commitment and compare first-exchange escape allowed versus locked; neither policy is selected.
 
 Prototype progression resets on restart for controlled comparisons. This does not decide final-game persistence.
 
@@ -50,7 +58,7 @@ This is an implementation plan for later authorization. Design each step and its
 | 2. Enemy approach and objective | Enemy entry/advance rules, fixed spawn schedule, objective damage, health, victory/defeat, restart. Editable enemy and scenario settings. | Uses Step 1. Enemies approach predictably and the scenario can end correctly without full combat. |
 | 3. Encounter combat | Contact/engagement transition, direct ability selection, basic attack, enemy response, health changes, and return to board. Editable basic attacks. | Uses Steps 1–2. Attempted occupied-tile entry retains both entry tiles; resolve player-initiated exchanges before other enemy movement and enemy-initiated exchanges after movement, both within that same turn. Advance the world once without replaying movement. |
 | 4. Effects and disengagement | Shared effect state, durations/ticks, and an exit action with a cost and legal destination. Editable effects and exit settings. | Uses Step 3. An enemy can remain wounded/affected after exit. If a faster actor successfully disengages, cancel opponent-dependent actions; valid self-actions still resolve. Test the selected disengagement fixture escaping; prevent duplicate ticks/free re-engagement actions. |
-| 5. Skill combinations | Author the three starting skill actions and the supported conditions/effects needed to combine them. Add inspectable reaction feedback and authoring controls. | Uses Step 4. One shared interaction works with multiple suppliers; changing a supported combination requires no code edit. |
+| 5. Skill combinations | Author the selected equipment actions, level-two passive/active alternatives, and supported conditions/effects needed to combine them. Add inspectable reaction feedback and authoring controls. | Uses Step 4. One shared interaction works with multiple suppliers; changing a supported combination requires no code edit. |
 | 6. Use-based development | Qualifying practice, visible XP, one milestone per skill, earned active/passive development, and prototype reset. Editable requirements and rewards. | Uses Step 5. Actual use changes options during the scenario; failed/ineffective-action eligibility and reward timing must be specified first. |
 | 7. Complete V1 evaluation | Tune the fixed scenario, all three enemy types and skill developments; verify controller flow, readable state, and developer authoring. | Compare distinct builds against identical threats. Validate interception, leaving enemies unfinished, progression, and independent content editing before expansion. |
 

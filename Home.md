@@ -6,7 +6,7 @@ Design reference for an untitled, small-scope standalone game. The project is in
 
 Move around a board to intercept approaching enemies before they reach a place you must protect. V1 uses one broad gridded corridor with lateral movement; orientation and dimensions remain open. Either side attempting to enter the other's occupied tile begins Final Fantasy-like, menu-based turn-based combat with directly selected abilities. Adjacency alone does not start combat. Initiation costs no turn and leaves both actors on their tiles. Combat buttons on the visible board are the preferred presentation.
 
-Skills improve through use. The central appeal is developing a few skills together into distinctive classless combinations. Explore synergy through shared effects and resources, rather than requiring a bespoke unlock for each skill pairing.
+At run start, choose a weapon and defensive option. Start with a regular weapon attack; equipment-associated skills improve through use and offer a passive-versus-active choice at level 2. The central appeal is developing a few skills together into distinctive classless combinations. Explore synergy through shared effects and resources, rather than requiring a bespoke unlock for each skill pairing.
 
 Replayability is a priority. A roguelite structure is under consideration; run structure and persistence are unresolved. There are no player-placed attacking towers.
 

@@ -65,7 +65,7 @@ Disengagement destinations must respect occupancy. Ending an encounter while adj
 
 ## Disengagement — Confirmed Rules
 
-Player disengagement is in V1 scope. Specific enemy types can attempt and choose disengagement; this is not universal behavior. The original fast-plus-disengagement test pairing is under review against a separate Disengager role; [[Prototypes]] tracks that roster decision.
+Player disengagement is in V1 scope. The newly agreed regular-attack-only opening means its initial availability or unlock timing must be reconciled in [[Skills & Proficiencies]]; inclusion in V1 does not grant it at run start. Specific enemy types can attempt and choose disengagement; this is not universal behavior. The original fast-plus-disengagement test pairing is under review against a separate Disengager role; [[Prototypes]] tracks that roster decision.
 
 - Disengagement uses the actor's combat action and resolves in the normal Speed order.
 - A ready disengagement ability succeeds if its destination is legal when it resolves, subject to normal action restrictions; there is no escape-chance roll. Successful disengagement ends the encounter and relocates the escaping actor. The other actor keeps its tile.
