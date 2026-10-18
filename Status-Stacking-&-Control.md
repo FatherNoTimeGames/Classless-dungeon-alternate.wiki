@@ -12,10 +12,10 @@ Ongoing damage could finish an enemy while the player acts elsewhere. Slow could
 
 ## Damage-over-Time Timing — Confirmed
 
-- A DoT applied in combat deals its first tick at the end of the world turn in which it was applied.
+- A DoT applied in combat deals its first tick immediately after that combat exchange, before any subsequent enemy movement. Show the damage and decrement that instance's icon together so the initial countdown change is clear.
 - On every following world turn, it ticks at the beginning until it expires or is removed. It does not also tick at the end of those later turns merely because it remains active.
 - Apply scheduled beginning-of-turn damage and remove enemies it kills before they can move or damage the objective. This applies outside encounters as well as during them.
-- A combat application on turn N therefore ticks at the end of N and again at the beginning of N+1, if still active. These adjacent boundary ticks are intentional; do not add another board/combat-mode tick.
+- A combat application on turn N therefore ticks immediately after the application exchange on N and again at the beginning of N+1, if still active. The initial post-exchange tick and next-turn-start tick are intentional; do not add another board/combat-mode tick.
 
 This prevents an enemy killed by its scheduled DoT tick from first damaging the objective that turn. Source credit and effects first applied outside combat remain open. No damage values or tick counts have been chosen.
 
@@ -23,7 +23,7 @@ Direct damage resolves death immediately; a defeated combatant loses its pending
 
 ## DoT Duration and Independent Instances — Confirmed
 
-Count each DoT instance's remaining damage ticks. A three-tick instance applied in combat on turn N ticks at the end of N, at the beginning of N+1, and at the beginning of N+2, then expires after its final tick. This is an example of the counting rule, not a selected three-tick balance value.
+Count each DoT instance's remaining damage ticks. A three-tick instance applied in combat on turn N ticks immediately after the application exchange on N, at the beginning of N+1, and at the beginning of N+2, then expires after its final tick. This is an example of the counting rule, not a selected three-tick balance value.
 
 Reapplication adds a separate instance of the same effect with its own remaining duration. Instances contribute their scheduled damage independently; adding one does not refresh the others or merge them into one shared intensity/duration pool. This independent-duration model is the current testing approach. Instance limits, damage values, source attribution, and removal targeting remain open; do not infer an unlimited-stack rule.
 
@@ -36,13 +36,13 @@ Example with two five-tick Bleeds (illustrative duration, not a selected balance
 | Event | First Bleed | Second Bleed |
 | --- | --- | --- |
 | Apply first instance during combat on N | 5 | — |
-| Application-turn end: first instance ticks | 4 | — |
+| Immediately after the application exchange: first instance ticks | 4 | — |
 | Start of N+1: first instance ticks | 3 | — |
 | Apply second instance during combat on N+1 | 3 | 5 |
-| End of N+1: only the new instance ticks | 3 | 4 |
+| Immediately after the N+1 exchange: only the new instance ticks | 3 | 4 |
 | Start of N+2: both instances tick | 2 | 3 |
 
-An existing instance does not gain an extra end-of-turn tick when another is applied. This table specifies counters and scheduled DoT events; board/combat movement order remains owned by [[Combat Timing & Actions]]. Overflow layout and inspection details remain open, but separate instance icons and remaining-tick counters are confirmed.
+An existing instance does not gain an extra post-exchange tick when another is applied. A new instance does not tick again at world-turn end; only its initial post-exchange tick and subsequent turn-start ticks apply. This table specifies counters and scheduled DoT events; board/combat movement order remains owned by [[Combat Timing & Actions]]. Overflow layout and inspection details remain open, but separate instance icons and remaining-tick counters are confirmed.
 
 ## Snare — Confirmed
 

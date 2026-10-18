@@ -10,23 +10,23 @@ A complete combat round advances the board by one world turn. V1 player movement
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
-After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. Player-initiated and ongoing exchanges resolve before other enemies move. Enemy-initiated first exchanges follow that turn's enemy movement. Established DoT ticks at turn start, with combat-applied DoT's first tick currently specified at turn end. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Escape cooldown readiness is defined by turn number below; other cooldown conventions and effects beyond the defined DoT/Snare expiration rules remain open.
+After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. Player-initiated and ongoing exchanges resolve before other enemies move. Enemy-initiated first exchanges follow that turn's enemy movement. Established DoT ticks at turn start, with combat-applied DoT's first tick immediately after its application exchange, before any subsequent enemy movement. Objective attacks resolve after combat and combat-applied DoT's first tick, before spawning. Escape cooldown readiness is defined by turn number below; other cooldown conventions and effects beyond the defined DoT/Snare expiration rules remain open.
 
 ## Shared Turn Cadence — Confirmed
 
 Both initiators get a first exchange in the same world turn; this does not require enemy movement to precede every exchange.
 
-- **Player-initiated or ongoing combat:** Resolve beginning-of-turn DoT, then any player approach/initiation, ability selection, and the combat exchange in Speed order. Other enemies then take their board movement. The engaged enemy does not gain an ordinary movement action afterward, including if the encounter ends through disengagement.
-- **Enemy-initiated combat:** After beginning-of-turn DoT and player movement/Wait, resolve enemy movement. An attempted occupied-tile entry establishes the encounter and retains both actors' current tiles. Finish that enemy movement phase, then resolve the first exchange in the same world turn, even though the player already moved. Do not replay movement or postpone the exchange to the next turn.
+- **Player-initiated or ongoing combat:** Resolve beginning-of-turn DoT, then any player approach/initiation, ability selection, and the combat exchange in Speed order. Newly applied DoT instances then deal their first tick and their icon counters decrease; other enemies then take their board movement. The engaged enemy does not gain an ordinary movement action afterward, including if the encounter ends through disengagement.
+- **Enemy-initiated combat:** After beginning-of-turn DoT and player movement/Wait, resolve enemy movement. An attempted occupied-tile entry establishes the encounter and retains both actors' current tiles. Finish that enemy movement phase, then resolve the first exchange and newly applied DoT's first tick in the same world turn, even though the player already moved. Do not replay movement or postpone the exchange to the next turn.
 - **No encounter:** Resolve the player action, then enemy movement, then the turn-end work.
 
-At turn end, the currently recorded order is new combat-applied DoT's first tick, eligible objective attacks, then spawning. Established instances tick only at later turn beginnings. Newly spawned enemies are visible but do not move until the following turn. Apply immediate deaths and the victory/defeat rules in [[Combat Overview]].
+At turn end, resolve eligible objective attacks, then spawning. Newly combat-applied DoT instances have already received their first tick immediately after the exchange and do not tick again at turn end. Established instances tick only at later turn beginnings. Newly spawned enemies are visible but do not move until the following turn. Apply immediate deaths and the victory/defeat rules in [[Combat Overview]].
 
 An arriving enemy needs an unspent movement opportunity to attack the objective. Enemies engaged with the player at any point in the turn, including disengagement turns, cannot also attack it. Existing engaged actors do not take ordinary board movement; initial approach before a new encounter is allowed. Player second-step initiation retains the player on the intermediate tile and resolves before other enemies move.
 
 The earlier blanket statement that all board movement finishes before combat was introduced in `92f718b` by applying the enemy-initiated description to both cases. The developer clarified that player-initiated combat resolves before enemy movement; that blanket statement is superseded.
 
-Multiple encounter attempts or re-engagement during subsequent enemy movement, other cooldown conventions, control restrictions, and terminal-event edge cases remain open. The recent Bleed counter example also places the new instance's first tick immediately after combat and before enemy movement; whether that changes the previously recorded world-turn-end first tick requires clarification. Do not silently move that tick while correcting encounter order.
+Multiple encounter attempts or re-engagement during subsequent enemy movement, other cooldown conventions, control restrictions, and terminal-event edge cases remain open. The initial DoT tick is now explicitly post-exchange; this supersedes the earlier world-turn-end placement.
 
 ## Direct Damage and Death — Confirmed
 
@@ -35,7 +35,7 @@ Resolve direct-damage deaths immediately. If the first combatant kills the secon
 ## Consistency Requirements
 
 - An enemy already engaged at turn start receives its combat action without ordinary board movement. A newly initiating enemy may approach and take part in the first exchange that turn; do not repeat its movement.
-- Status durations and periodic effects must not receive duplicate updates from board/combat modes. A combat-applied DoT's turn-end first tick and next-turn-start tick are intentional separate scheduled events.
+- Status durations and periodic effects must not receive duplicate updates from board/combat modes. A combat-applied DoT's initial post-exchange tick and next-turn-start tick are intentional separate scheduled events.
 - Opening or closing the encounter interface must not accidentally grant or consume an extra turn.
 - State which actors advance and resolve simultaneous deaths, arrivals, and objective attacks in a predictable order.
 
