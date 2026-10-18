@@ -10,16 +10,34 @@ A complete combat round advances the board by one world turn. V1 player movement
 
 The purpose is to make time spent fighting matter to the defense. Delaying or damaging an enemy and leaving it unfinished can then be useful while other threats approach.
 
-After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Death, interruption, and cancellation rules beyond successful disengagement remain to be authored. Exact ordering of board movement, periodic effects, and objective attacks within the world turn is also open.
+After initiation, the player selects a combat ability. A combat exchange normally contains one action from each combatant, then advances the next world turn. Higher Speed acts first, with ties favoring the player; initiation itself grants no combat advantage. Direct-damage deaths resolve immediately; a defeated combatant does not take a pending action. Other interruption/cancellation rules remain open. The confirmed cadence below places board movement before combat, established DoT ticks at turn start, and combat-applied DoT's first tick at turn end. Objective attacks, cooldown ticks, and duration expiration still need placement.
 
-## Consistency Requirements for the Proposal
+## Shared Turn Cadence — Confirmed
 
-- An engaged enemy must not receive both its combat action and an extra ordinary board action for the same time step.
-- Status duration and periodic effects must not tick twice because an actor appears in both modes.
+The same turn cadence applies regardless of who initiates combat:
+
+1. At the beginning of the world turn, resolve scheduled damage-over-time ticks and remove enemies they kill before movement or objective attacks.
+2. Resolve board movement using the agreed player/enemy priority and occupancy rules. Present movement together; finish the movement phase before resolving combat. An attempted opposing occupied-tile entry establishes an encounter and retains both actors' current tiles.
+3. If an encounter is active, the player chooses an ability and the combatants resolve one exchange in Speed order. A newly initiated encounter gets its first exchange this turn, including when the player already moved before an enemy initiated. Do not postpone it because of the initiating enemy's position in movement order.
+4. At turn end, resolve the first tick of DoT applied in that turn's combat. Spawn new enemies at turn end; they become visible but do not move until the following turn.
+5. Begin the next world turn without replaying movement or the combat exchange.
+
+This replaces any assumption that the player must choose exclusively between approaching and participating in a newly initiated exchange. Player-initiated engagement on the second step also gets its first exchange in that same world turn. It does not grant an opening attack outside the exchange or change Speed order.
+
+Units already in combat do not take ordinary board movement. Initial approach movement before an encounter is established is allowed; do not repeat it after the exchange. Multiple encounter attempts in one movement phase, placement of objective attacks, cooldown ticks, expiration, and order between turn-end first ticks and spawning remain open. The turn is not fully specified until those details are resolved.
+
+## Direct Damage and Death — Confirmed
+
+Resolve direct-damage deaths immediately. If the first combatant kills the second, the defeated combatant does not act. Exact simultaneous-death and reaction-chain handling remains open. DoT uses the separate schedule in [[Status Stacking & Control]].
+
+## Consistency Requirements
+
+- An enemy already engaged at turn start receives its combat action without ordinary board movement. A newly initiating enemy may approach and take part in the first exchange that turn; do not repeat its movement.
+- Status durations and periodic effects must not receive duplicate updates from board/combat modes. A combat-applied DoT's turn-end first tick and next-turn-start tick are intentional separate scheduled events.
 - Opening or closing the encounter interface must not accidentally grant or consume an extra turn.
 - State which actors advance and resolve simultaneous deaths, arrivals, and objective attacks in a predictable order.
 
-These requirements constrain a shared-clock design; they do not settle its detailed sequencing.
+These requirements preserve the shared clock; remaining phase details are identified above.
 
 ## Engagement Transition — Confirmed
 
@@ -29,7 +47,7 @@ These requirements constrain a shared-clock design; they do not settle its detai
 - Combat controls become available, the player chooses an ability, and the ensuing exchange advances the world turn.
 - Other actors use the same world-turn clock. Initiation must not create a separate movement/update step for other enemies.
 
-If an enemy initiates during board advancement, preserve the current turn's state and avoid repeating already-resolved movement when the exchange advances time. The player can also take a legal first step, then initiate by attempting occupied-tile entry on the second step, remaining on the intermediate tile. Define the exact combined approach/exchange sequence without duplicate updates.
+If an enemy initiates during board advancement, finish the movement phase and resolve the first exchange in that same world turn, even if the player already moved. Preserve resolved movement and do not advance an extra turn. The player can also take a legal first step, then initiate on the second step while remaining on the intermediate tile. Both cases use the shared cadence above.
 
 ## Action Order — Confirmed
 

@@ -19,7 +19,7 @@ Show combat buttons or a panel while keeping the board visible, rather than repe
 
 Read approaching threats, choose an interception, use a developing skill combination, then decide whether to finish the enemy or disengage to address another threat. Between engagements, movement and possible field preparation compete for time.
 
-V1 tests one combat round per board turn and includes disengagement; detailed sequencing, costs, and exit rules remain open in [[Combat Timing & Actions]]. These prototype baselines do not finalize the released game's timing rules.
+V1 tests one combat round per board turn and includes disengagement. Board movement finishes before the exchange; either side's initiation gets its first exchange that same world turn, even if the player already moved. Remaining phase details, costs, and exit rules are tracked in [[Combat Timing & Actions]]. These prototype baselines do not finalize the released game's timing rules.
 
 ## Confirmed Action Order and Enemy Capability
 
